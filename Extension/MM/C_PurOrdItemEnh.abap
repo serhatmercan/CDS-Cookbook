@@ -1,5 +1,6 @@
-@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_POITMEXT'
+@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_CPOITM'
 @EndUserText.label: 'C_PurOrdItemEnh Extend View'
+
 extend view C_PurOrdItemEnh with ZSM_XV_PurOrdItemEnh
   association [0..1] to ZSM_I_RFQItem as _v24 on _v24.ebeln = $projection.Purchaseorder     
                                             and _v24.ebelp = $projection.PurchaseOrderItem

@@ -1,5 +1,7 @@
-@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_NOMLIEXT'
-extend view I_NominationLineItem with ZSM_XV_NominationLineItem
+@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_NLI'
+@EndUserText.label: 'I_NominationLineItem Extend View'
+
+extend view I_NominationLineItem with ZSM_I_EXT_NLI
   association [0..1] to oijnomi as _Oijnomi on _Oijnomi.nomtk = $projection.nominationdoc 
                                            and _Oijnomi.nomit = $projection.nominationdocitem
 {
