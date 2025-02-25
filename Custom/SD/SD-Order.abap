@@ -37,7 +37,6 @@ define root view entity ZSM_I_SalesOrderItem
                                                 and _Tvm2t.spras      	   = 'T'
     association [0..1] to tvm3t      as _Tvm3t   on _Tvm3t.mvgr3		       = $projection.mvgr3
                                                 and _Tvm3t.spras      	   = 'T'
-    association [0..1] to zsm_t_approval as _T0001   on _T0001.approval_code = $projection.zz_pipeline_approval
     association [0..1] to oijnomi    as _Oijnomi on _Oijnomi.docnr		   = $projection.vbeln_va
                                                 and _Oijnomi.docitm		   = $projection.posnr_va
                                                 and _Oijnomi.delind        is initial
@@ -77,20 +76,11 @@ define root view entity ZSM_I_SalesOrderItem
       vbak.gsber,
       vbak.bname,
       vbak.cmpsk,
-      vbak.zz_driver_code,
-      vbak.zz_pipeline_approval,
-      _T0001.approval_text                                                                                              as zz_pipeline_approval_text,
-      vbak.zz_loading_seq,
-      vbak.zz_vehicle_1,
-      _Oigvt.veh_text                                                                                                  as vehicle_1_text,
-      vbak.zz_vehicle_2,
-      _Oigvt2.veh_text                                                                                                 as vehicle_2_text,
       vbak.auart,
       _Tvakt.bezei                                                                                                     as auartx,
       vbap.shkzg                                                                                                       as shkzg_va,
       vbap.werks,
       vbap.vstel                                                                                                       as vstel_va,
-      vbap.zz_alloc_period,
       vbap.prodh,
       vbap.matnr,
       vbap.arktx                                                                                                       as maktx,
@@ -157,26 +147,10 @@ define root view entity ZSM_I_SalesOrderItem
       _Kna1.ktokd,
       vbap.vsart_ana                                                                                                   as vsart,
       _t173t.bezei                                                                                                     as vsartx,
-      _Oigd.zz_driver_field_1,
       _Oigd.first_name,
       _Oigd.last_name,
       _Oigd.drivercode,
-      _Oigd.zz_driver_field_2,
-      _Oigd.zz_driver_field_3,
-      _Oigv.zz_axle_count,
       _Oigv.ergei,
-      @Semantics.quantity.unitOfMeasure: 'ERGEI'
-      _Oigv.zz_tare_weight,
-      _Oigv.zz_tolerance,
-      case when _Oigv.zz_tolerance is not null then 'KG' end                                                           as tolerance_unit,
-      _Oigv.zz_filling_type,
-      case _Oigv.zz_filling_type
-      when ''
-      then 'Empty'
-      when '0'
-      then '0:Top Loading'
-      when '1'
-      then '1:Bottom Loading' end                                                                                        as filling_type_text,
       @Semantics.quantity.unitOfMeasure: 'MEINS_VA'
       case when vbap.meins is not initial then $projection.klmeng end                                                  as order_qty_converted,
       case $projection.audat when 'OT01' then $projection.audat when 'OT02' then '' end                                as vdatu_va,
@@ -188,8 +162,6 @@ define root view entity ZSM_I_SalesOrderItem
       _Tvm1t.bezei                                                                                                     as mvgr1x,
       _Tvm2t.bezei                                                                                                     as mvgr2x,
       _Tvm3t.bezei                                                                                                     as mvgr3x,
-      @Semantics.quantity.unitOfMeasure: 'ERGEI'
-      _Oigv.zz_gross_weight,
       vbak.cmgst,
       _Oigv.srfxnr                                                                                                     as vehicle_reference,
       _Oigv.veh_id                                                                                                     as vehid,
