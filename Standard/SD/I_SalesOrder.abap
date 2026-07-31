@@ -59,4 +59,11 @@ Where       :   SO.DeliveryBlockReason      = '' and
                 ( SO.ShippingType      = 'S1'   or SO.ShippingType      = 'S2' ) and
                 SOI.SalesDocumentRjcnReason = ''
 
-Group       :   
+Group       :
+
+Module           :   SD
+Business Object  :   Sales Order
+Associations Used:   _DistributionChannelText, _DivisionText, _SalesOrganizationText, _ShippingTypeText; joins I_NominationLineItem (Commodity Mgmt nomination reference) and but000 (Business Partner)
+Common Use Cases :   - Sales order item reporting enriched with texts and sold-to party name, optionally linked back to a commodity nomination
+Notes            :   - Where-clause hardcodes SalesOrganization SO01/SO02/SO03 and ShippingType S1/S2 - scoped to specific org units; note missing "and" before the ShippingType condition in Where (as written)
+Related CDS      :   I_SalesDocument, I_DeliveryDocument

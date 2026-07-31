@@ -62,4 +62,11 @@ Where       :   Pricing.ConditionType                               =  'CT04'   
                 Pricing._BillingDocument.SDDocumentCategory         =  'M'      and 
                 ( Pricing._Item._ReferenceDeliveryDocumentItem.InventoryValuationType = 'VALTYPE_A' or Pricing._Item._ReferenceDeliveryDocumentItem.InventoryValuationType = 'VALTYPE_B' )
 
-Group       :   
+Group       :
+
+Module           :   SD
+Business Object  :   Billing Document Pricing Element
+Associations Used:   _BillingDocument, _Item, _BillToParty, _Product, _ReferenceDeliveryDocumentItem
+Common Use Cases :   - Extract a specific pricing condition (e.g. excise/tax) amount per billing item
+Notes            :   - Where-clause hardcodes ConditionType 'CT04' and CompanyCode CC01 - view is scoped to one condition type only
+Related CDS      :   I_BillingDocument, I_BillingDocumentItemBasic

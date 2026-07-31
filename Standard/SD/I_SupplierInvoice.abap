@@ -46,4 +46,10 @@ Where       :   SIHeader.CompanyCode           = 'CC01' and
                 SIHeader.SupplierInvoiceStatus = '5'    and
                 ( SIItem._Material.MaterialGroup = 'MG07' or SIItem._Material.MaterialGroup = 'MG08' )
 
-Group       :   
+Group       :
+
+Module           :   MM (Invoice Verification / Logistics Invoice Verification)
+Business Object  :   Supplier Invoice
+Common Use Cases :   - Supplier invoice item reporting with PO-reference material and computed unit price
+Notes            :   - Where-clause hardcodes CompanyCode CC01 and MaterialGroup MG07/MG08 - scoped to specific material groups; UnitPrice division guards against division by zero
+Related CDS      :   I_SupplierInvoiceItemPurOrdRef, C_PurOrdItemEnh
