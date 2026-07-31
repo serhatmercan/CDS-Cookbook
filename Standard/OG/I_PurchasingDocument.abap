@@ -38,3 +38,11 @@ Where       :   PD.PurchasingDocumentType = 'DT01' and
                 ( PDI.MaterialGroup = 'MG02' or PDI.MaterialGroup = 'MG03' or PDI.MaterialGroup = 'MG06' )
 
 Group       :   
+
+Module           :   MM
+Business Object  :   Purchasing Document (header + item)
+Common Use Cases :   - PO header/item enrichment for OG nomination reference-document reporting
+                   (incoterms, payment terms, net price/amount, plant, material)
+Notes            :   - Filtered to PurchasingDocumentType 'DT01', PurchasingOrganization 'PO02' and
+                   material groups MG02/MG03/MG06 - all client-specific
+Related CDS      :   I_PurchasingDocumentItem, I_PurchaseOrder, I_PurchaseOrderItem
