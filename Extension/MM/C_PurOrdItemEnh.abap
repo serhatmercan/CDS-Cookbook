@@ -1,3 +1,28 @@
+" ============================================================================
+" Extension   : C_PurOrdItemEnh  (extend view ... with ZSM_XV_PurOrdItemEnh)
+" Module      : MM
+" Business Object : Purchase Order Item
+" ----------------------------------------------------------------------------
+" Description
+"   Adds the originating Request for Quotation (RFQ) number to the standard
+"   Purchase Order Item view, sourced from a custom Z-table.
+"
+" Fields Added
+"   zz_rfq_number   - RequestForQuotation (via _v24)
+"
+" Associations Used
+"   _v24 -> ZSM_I_RFQItem   on ebeln = Purchaseorder, ebelp = PurchaseOrderItem
+"
+" Common Use Cases
+"   - Purchase order item list / OVP: show which RFQ a PO item originated from
+"
+" Notes
+"   - Exposed via UI.lineItem (semantic object ZSM_SO_RFQ) for Fiori list use
+"
+" Related CDS
+"   I_PurchaseOrderItem, I_SupplierQuotation, C_TimeVarianceQuery
+" ============================================================================
+
 @AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_CPOITM'
 
 @EndUserText.label: 'C_PurOrdItemEnh Extend View'
