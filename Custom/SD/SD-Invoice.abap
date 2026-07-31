@@ -1,3 +1,28 @@
+" ============================================================================
+" Type        : ZSM_I_BillingDocumentItem  (root view entity)
+" Module      : SD (with IS-OIL license fields)
+" Business Object : Billing Document
+" ----------------------------------------------------------------------------
+" Description
+"   Billing document header + item (VBRK/VBRP) view, inner-joined to the
+"   originating delivery (ZSM_I_DeliveryItem) - which in turn carries the order
+"   fields - so a single row exposes invoice, delivery and order data
+"   together, plus payer name, billing type text, and IS-OIL license info.
+"
+" Associations Used
+"   _Dlv (join) -> ZSM_I_DeliveryItem   on vbeln_vl = vgbel and posnr_vl = vgpos
+"   _Kna1       -> kna1             on kunnr = kunrg (payer)
+"   _Tvfkt      -> tvfkt            billing type text
+"   _Oihl       -> oihl             on licin = oih_licin_vf
+"
+" Common Use Cases
+"   - End of the Order -> Delivery -> Invoice reporting chain; single view
+"     for combined order/delivery/invoice reporting
+"
+" Related CDS
+"   ZSM_I_SalesOrderItem, ZSM_I_DeliveryItem
+" ============================================================================
+
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Invoice Information'

@@ -1,3 +1,23 @@
+" ============================================================================
+" Type        : ZSM_I_VEHICLE_VH  (root value help view)
+" Module      : MM (IS-OIL)
+" Business Object : Vehicle
+" ----------------------------------------------------------------------------
+" Description
+"   Value help listing IS-OIL vehicle master records (OIGV) with vehicle
+"   type and language-dependent vehicle text (OIGVT), searchable by vehicle
+"   and vehicle type with high-ranking fuzzy search.
+"
+" Associations Used   (none - plain join in the FROM clause)
+"
+" Common Use Cases
+"   - F4 value help for vehicle number fields (e.g. zz_vehicle_1
+"     in ZSM_I_SalesOrderItem)
+"
+" Related CDS
+"   ZSM_I_SalesOrderItem
+" ============================================================================
+
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Vehicle Value Help'
