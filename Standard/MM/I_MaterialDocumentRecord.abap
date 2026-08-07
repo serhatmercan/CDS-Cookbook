@@ -25,7 +25,7 @@ Fields      :   key MDR.Material,
 Where       :   ( MDR.GoodsMovementType = 'M01' or MDR.GoodsMovementType = 'M02' or MDR.GoodsMovementType = 'M03' ) and
                 MDR.GoodsMovementIsCancelled = ' '
 
-Group       :
+Group By    :
 
 Module           :   MM
 Business Object  :   Material Document (MATDOC)

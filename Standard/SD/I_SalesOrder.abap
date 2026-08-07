@@ -60,7 +60,7 @@ Fields      :   key SOI.SalesOrder,
 Associations Used:   _DistributionChannelText, _DivisionText, _SalesOrganizationText, _ShippingTypeText; joins I_NominationLineItem (Commodity Mgmt nomination reference) and but000 (Business Partner)
 
 Where       :   SO.DeliveryBlockReason      = '' and
-                ( SO.SalesOrganization = 'SO01' or SO.SalesOrganization = 'SO02' or SO.SalesOrganization = 'SO03' )
+                ( SO.SalesOrganization = 'SO01' or SO.SalesOrganization = 'SO02' or SO.SalesOrganization = 'SO03' ) and
                 ( SO.ShippingType      = 'S1'   or SO.ShippingType      = 'S2' ) and
                 SOI.SalesDocumentRjcnReason = ''
 

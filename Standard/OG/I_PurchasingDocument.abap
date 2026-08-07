@@ -37,7 +37,7 @@ Where       :   PD.PurchasingDocumentType = 'DT01' and
                 PD.PurchasingOrganization = 'PO02' and
                 ( PDI.MaterialGroup = 'MG02' or PDI.MaterialGroup = 'MG03' or PDI.MaterialGroup = 'MG06' )
 
-Group       :   
+Group By    :   
 
 Module           :   MM
 Business Object  :   Purchasing Document (header + item)
