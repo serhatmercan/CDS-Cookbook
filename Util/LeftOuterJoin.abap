@@ -1,15 +1,15 @@
-" ============================================================================
-" View        : ZSM_I_VEHICLE_ENRICHED  (root view entity with multiple LEFT OUTER JOINs)
-" Module      : SD
-" Business Object : Vehicle
-" ----------------------------------------------------------------------------
-" Description
-"   Reusable pattern for a root view combining a header table with text,
-"   custom, and document tables via LEFT OUTER JOIN.
-"
-" Common Use Cases
-"   - Enriching a key entity (vehicle) with description text, custom master data, and a related billing document without excluding rows that lack a match
-" ============================================================================
+// ============================================================================
+// View        : ZSM_I_VEHICLE_ENRICHED  (root view entity with multiple LEFT OUTER JOINs)
+// Module      : SD
+// Business Object : Vehicle
+// ----------------------------------------------------------------------------
+// Description
+//   Reusable pattern for a root view combining a header table with text,
+//   custom, and document tables via LEFT OUTER JOIN.
+//
+// Common Use Cases
+//   - Enriching a key entity (vehicle) with description text, custom master data, and a related billing document without excluding rows that lack a match
+// ============================================================================
 
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
@@ -22,7 +22,7 @@ define root view entity ZSM_I_VEHICLE_ENRICHED
       on  oigvt.vehicle  = oigv.vehicle
       and oigvt.language = $session.system_language
 
-    left outer join zsm_i_0001 as i0001
+    left outer join zsm_i_max_validity as i0001
       on i0001.plate = oigv.vehicle
 
     left outer join vbrk
@@ -36,3 +36,6 @@ define root view entity ZSM_I_VEHICLE_ENRICHED
       i0001.begda,
       i0001.endda
 }
+
+// Type    : complete CDS (view entity)
+// Context : reusable pattern
