@@ -7,6 +7,7 @@
 //               (root view entity with multiple LEFT OUTER JOINs)
 // Module      : SD
 // Business Object : Vehicle
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a root view combining a header table with text,
