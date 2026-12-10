@@ -15,8 +15,12 @@ Fields      :   <the working subset of elements, with the author's aliases>
 Where       :   <the author's filter shape>
 Group By    :   <grouping, where the note shows an aggregation>
 
-Module / Business Object / Common Use Cases / Related CDS / Notes / Type / Context
+Module / Business Object / Common Use Cases / Related CDS / Notes / Type / Context / Lifecycle
 ```
+
+Defaults for every note here: `Type` is `reference snippet`, `Context` is `SAP standard
+reference`, and the lifecycle is the one below. A note carries its own `Lifecycle` line, and a
+`VERSION-DEPENDENT: <feature>` section, only where it differs.
 
 ## What this means when you read a file here
 
@@ -41,13 +45,20 @@ notes and examples around them. See the root [README](../README.md#license).
 
 ## Scope and lifecycle
 
+> **Lifecycle:** `CURRENT / RECOMMENDED`. The default for the notes in this folder: they record
+> how current S/4HANA on-premise CDS views were consumed.
+
+> ⚠ **VERSION-DEPENDENT: SAP standard artifacts.** Existence, release status and extensibility of
+> every artifact named here vary by release, Support Package and installed industry solution.
+
 - Content is oriented to **S/4HANA on-premise**.
 - Organisational and Customizing values (company codes, sales/purchasing organisations, document
   types, condition types, movement types, ledgers, calendars, status profiles) are **intentionally
   not hard-coded**. Where a note needs one, it says so and shows where to add your own.
 - A name alone is not a release promise. `I_` does not mean "released API"; `C_` are consumption
-  views; **`P_` and `R_` are private / restricted-use VDM layers** and carry an explicit
-  `Release note`. Verify existence, release status and extensibility in your own system.
+  views; **`P_` and `R_` are private / restricted-use VDM layers**, and every note that uses one
+  carries a `VERSION-DEPENDENT` lifecycle and section. Verify existence, release status and
+  extensibility in your own system.
 - Some artifacts require an **industry solution** (IS-OIL / TSW in `OG/`, EWM in `EWM/`) — niche,
   but standard SAP, not customer-specific.
 
