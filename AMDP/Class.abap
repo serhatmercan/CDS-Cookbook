@@ -1,6 +1,8 @@
 " ============================================================================
 " Type       : AMDP (class implementing CDS table functions)
 " Context    : reusable pattern
+" Lifecycle  : CURRENT / RECOMMENDED. AMDP implementations for logic plain
+"              CDS cannot express.
 " Class      : zcl_zsm_amdp
 " Module     : cross-application
 " ----------------------------------------------------------------------------
@@ -37,9 +39,9 @@
 "   release note. A missing client predicate in an AMDP method is a
 "   cross-client read: the CDS layer cannot add it for you.
 "
-" Release note
+" VERSION-DEPENDENT: recursive common table expressions
 "   get_technical_object uses a recursive common table expression
-"   (WITH RECURSIVE), which requires a HANA release that supports it. Verify
+"   (WITH RECURSIVE). Support depends on the database release. Verify
 "   support on your target database before copying that recipe.
 "
 " Comment-syntax note
@@ -94,7 +96,7 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
                           AND  t2.msehi = t1.runit
                           AND  t2.spras = :p_langu
                         WHERE t1.rclnt  = :p_client
-                          AND t1.rldnr  = '0L'
+                          AND t1.rldnr  = '0L'  -- configuration: ledger
                           AND t1.rbukrs = :p_bukrs
                           AND t1.gjahr  = :p_gjahr;
 
