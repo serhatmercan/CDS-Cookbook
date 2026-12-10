@@ -6,6 +6,7 @@
 // View        : ZSM_I_SalesOrderItemTotals  (root view entity with ABAP-class-calculated virtual elements)
 // Module      : SD
 // Business Object : Sales Order
+// Activation  : not activated (needs ZZ_* appends on SAP tables)
 // ----------------------------------------------------------------------------
 // Description
 //   Joins sales order to delivery and exposes several virtual elements whose
