@@ -130,8 +130,9 @@ Organised by **mechanism**, which is usually how you search:
 | `Util/` | Reusable building blocks |
 | `Util/List.abap` | Loose ABAP SQL snippet |
 
-Every recipe header carries `Type`, `Context`, `Lifecycle` and `Activation` lines; for
-`Standard/`, the folder README carries the default `Type`, `Context` and lifecycle.
+Every activatable recipe (44 files) carries `Type`, `Context`, `Lifecycle` and `Activation`
+lines in its header. `Standard/` notes take `Type`, `Context` and lifecycle from the folder
+README and have no `Activation` line.
 
 ## Find a Pattern
 
@@ -163,7 +164,7 @@ highlighting stays consistent. CDS DDL files use `//` comments; genuine ABAP fil
 
 ### Tested on
 
-The recipes were activated in **Standard ABAP (SAP_BASIS 758 SP03)** on 2026-12-10. Each recipe
+Activation was tested in **Standard ABAP (SAP_BASIS 758 SP03)** on 2026-12-10. Each recipe
 header carries its own `Activation` line with the result.
 
 | Result | Recipes |
