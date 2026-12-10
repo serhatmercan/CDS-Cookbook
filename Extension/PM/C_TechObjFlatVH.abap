@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : genericised enterprise pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension   : C_TechObjFlatVH  (extend view ... with ZSM_XV_TechObjFlatVH)
 // Module      : PM
 // Business Object : Technical Object (Value Help)
