@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (root view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_VALUATION_TYPE_VH
+// CDS        : ZSM_I_ValuationTypeVH
 // Module     : MM
 // Business Object : Material Valuation Type
 // ----------------------------------------------------------------------------
@@ -40,7 +40,7 @@
 
 @Search.searchable: true
 
-define root view entity ZSM_I_VALUATION_TYPE_VH
+define root view entity ZSM_I_ValuationTypeVH
   as select from mbew
 
 {

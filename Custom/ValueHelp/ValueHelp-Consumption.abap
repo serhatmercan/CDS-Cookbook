@@ -27,12 +27,12 @@
 // object.
 //
 // Related
-//   Custom/ValueHelp/ZSM_I_VALUATION_TYPE_VH.abap - the value help used below
+//   Custom/ValueHelp/ZSM_I_ValuationTypeVH.abap - the value help used below
 // ============================================================================
 
 //  ... inside the element list of a consuming CDS view ...
 
-      @Consumption.valueHelpDefinition: [ { entity: { name: 'ZSM_I_VALUATION_TYPE_VH', element: 'Bwtar' },
+      @Consumption.valueHelpDefinition: [ { entity: { name: 'ZSM_I_ValuationTypeVH', element: 'Bwtar' },
                                             additionalBinding: [ { element:      'Bwkey',
                                                                    localElement: 'Plant',
                                                                    usage:        #FILTER } ],
