@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_MaintenanceItemTP)
 // Module      : PM
 // Business Object : Maintenance Item (Transactional Projection)
+// Activation : not activated (needs ZZ_* appends on SAP tables)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a custom Z field to the Maintenance Item transactional projection
