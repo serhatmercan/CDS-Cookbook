@@ -31,10 +31,14 @@ define view entity ZSM_I_UserStatusVH
   as select from I_UserStatusText
 
 {
+      // @Search.searchable needs at least one default search element; the
+      // syntax check reports an error without one.
+      @Search.defaultSearchElement: true
   key UserStatus,
   key StatusProfile,
   key Language,
 
+      @Search.defaultSearchElement: true
       UserStatusName,
       UserStatusShortName,
 
