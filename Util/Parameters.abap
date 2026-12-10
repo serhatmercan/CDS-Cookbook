@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_AvgConditionPrice
 //               (root view entity with input parameters)
 // Module      : SD
@@ -24,6 +28,8 @@ define root view entity ZSM_I_AvgConditionPrice
     // Condition type is configuration - pass it in.
     p_condition_type : kschl
 
+  // configuration: A904 is the condition table of one pricing setup; use
+  // the condition table that holds your condition type.
   as select from a904
 
     inner join   konp on konp.knumh = a904.knumh
@@ -42,10 +48,7 @@ define root view entity ZSM_I_AvgConditionPrice
       end                                                        as kbetr
 }
 
-where a904.kappl  = 'V'
+where a904.kappl  = 'V'                // SAP domain value: application V
   and a904.kschl  = $parameters.p_condition_type
   and a904.datbi >= $parameters.p_datab
   and a904.datab <= $parameters.p_datbi
-
-// Type    : complete CDS (view entity)
-// Context : reusable pattern
