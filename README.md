@@ -1,5 +1,20 @@
 # CDS Cookbook — Practical SAP CDS & AMDP Patterns
 
+**At a glance**
+
+- **117 files**, templates not counted: `Standard/` 70 reference notes plus the value-help index
+  `Standard/ValueHelp.txt`, `Custom/` 14, `Extension/` 22, `AMDP/` 2 (nine table functions and
+  their AMDP class), `Util/` 8.
+- **Modules:** standard notes for BASIS, EWM, FI, HR, MD, MM, OG (IS-OIL), PM, PP, PS, QM and SD;
+  extensions for MM, OG, PM, QM and SD; custom views for SD, BASIS, value helps and a query
+  provider.
+- **Five lifecycle labels**, shared with ABAPGuide and CDSGuide, say whether a recipe is the
+  current way, classic but still relevant, legacy, ABAP Cloud context or version-dependent
+  ([Labels and markings](#labels-and-markings)).
+- **Tested:** 32 of 44 recipe headers record an activation in Standard ABAP
+  ([Tested on](#tested-on)).
+- **Conventions** for naming, headers, labels and the `Activation` line: [CLAUDE.md](CLAUDE.md).
+
 A searchable SAP CDS and AMDP pattern library for experienced SAP developers — built for
 **lookup**, not for step-by-step learning. You arrive knowing what you need (a filtered path
 expression, a conditional aggregate, a table function that walks a hierarchy, a plant-dependent
