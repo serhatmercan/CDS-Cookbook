@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_MinLicenseDate
 //               (root view entity with MIN + CASE aggregation)
 // Module      : SD
@@ -42,6 +46,3 @@ define root view entity ZSM_I_MinLicenseDate
 // indicator; an earlier revision filtered on one. Add your own exclusion
 // (e.g. on the billing document status) if your release needs it.
 group by vbrp.vbeln
-
-// Type    : complete CDS (view entity)
-// Context : reusable pattern
