@@ -41,7 +41,7 @@ define root view entity ZSM_I_SumPricingElement
         case
           when (    _PricingElement.ConditionInactiveReason  is initial
                 and _PricingElement.ConditionIsForStatistics is initial)
-           // The $parameters prefix was missing; ".p_net_cond_1" did not parse.
+           // $parameters prefix was missing; ".p_net_cond_1" did not parse.
            and _PricingElement.ConditionType in ( $parameters.p_net_cond_1,
                                                   $parameters.p_net_cond_2 )
           then
