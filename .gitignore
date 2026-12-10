@@ -6,6 +6,9 @@
 # Assistant logs and reports (kept in the central log folder)
 .ai-log/
 
+# Editor workspace files (they name local systems and users)
+*.code-workspace
+
 # OS artifacts
 .DS_Store
 Thumbs.db
