@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_MaintOrdConfDEX)
 // Module      : PM
 // Business Object : Maintenance Order Confirmation (Data Extraction)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds order/operation master data fields to the Maintenance Order
@@ -19,6 +20,11 @@
 //   OperationConfirmedStartDate - I_MaintenanceOrderConfirmation.OperationConfirmedStartDate
 //   Plant                       - I_MaintenanceOrderConfirmation.Plant
 //   WorkCenter                  - I_MaintenanceOrderConfirmation.WorkCenter
+//
+// Related
+//   Extension/PM/I_MaintenanceOrderConfirmation.abap - adds
+//   MaintenanceActivityType, MaintenanceOrderType, MaintPriority and
+//   WorkCenter to the base view; activate it first
 //
 // Common Use Cases
 //   - Data extraction / reporting on maintenance order confirmations
