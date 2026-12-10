@@ -59,4 +59,4 @@ Common Use Cases :   - Supplier invoice item reporting with PO-reference materia
 
 Related CDS      :   I_SupplierInvoiceItemPurOrdRef, C_PurOrdItemEnh
 
-Notes            :   - Where-clause hardcodes CompanyCode CC01 and MaterialGroup MG07/MG08 - scoped to specific material groups; UnitPrice division guards against division by zero
+Notes            :   - UnitPrice division guards against division by zero.
