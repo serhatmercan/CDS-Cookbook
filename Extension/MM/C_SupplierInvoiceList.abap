@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_SupplierInvoiceList(extend view ... with ZSM_I_EXT_SIL)
+// Extension   : C_SupplierInvoiceList
+//               (extend view ... with ZSM_XV_SupplierInvoiceList)
 // Module      : MM
 // Business Object : Supplier Invoice
 // ----------------------------------------------------------------------------
@@ -19,11 +20,11 @@
 //   - Supplier Invoice List: filter/search by Business Area, F4 help
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_SIL'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_SIL'
 
 @EndUserText.label: 'C_SupplierInvoiceList Extend View'
 
-extend view C_SupplierInvoiceList with ZSM_I_EXT_SIL
+extend view C_SupplierInvoiceList with ZSM_XV_SupplierInvoiceList
 
   association [0..1] to C_CABusinessAreaValueHelp as _CABAVH on _CABAVH.BusinessArea = $projection.businessarea
 
