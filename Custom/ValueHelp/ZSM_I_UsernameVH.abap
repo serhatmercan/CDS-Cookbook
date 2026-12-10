@@ -40,11 +40,18 @@
 
 @Search.searchable: true
 
+// USER_ADDR is a DDIC database view, which a view entity does not accept as
+// a data source; its base tables USR21 and ADRP are read instead.
 define view entity ZSM_I_UsernameVH
-  as select from    user_addr as UserAddress
+  as select from    usr21     as UserAddress
 
     inner join      usr02     as Logon
       on Logon.bname = UserAddress.bname
+
+    left outer join adrp      as Person
+      on  Person.persnumber = UserAddress.persnumber
+      and Person.date_from  = '00010101'
+      and Person.nation     = ' '
 
 {
       @ObjectModel.text.element: [ 'FullName' ]
@@ -53,10 +60,11 @@ define view entity ZSM_I_UsernameVH
 
       @Search.defaultSearchElement: true
       @Semantics.text: true
-      concat_with_space(UserAddress.name_first, UserAddress.name_last, 1)    as FullName
+      concat_with_space(Person.name_first, Person.name_last, 1)              as FullName
 }
 
 // Dialog users only, not locked, still valid on the current date.
+// UFLAG is an INT1 field: compare it with the integer 0, not the text '0'.
 where Logon.ustyp  = 'A'
-  and Logon.uflag  = '0'
+  and Logon.uflag  = 0
   and ( Logon.gltgb = '00000000' or Logon.gltgb >= $session.system_date )
