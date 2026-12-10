@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_SalesDocumentItemDEX)
 // Module      : SD
 // Business Object : Sales Document Item (Data Extraction)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds price list type (header) and valuation type (item) to the Sales
