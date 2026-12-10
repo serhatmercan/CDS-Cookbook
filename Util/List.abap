@@ -1,7 +1,7 @@
 " ============================================================================
-" Type        : ABAP snippet
+" Type        : ABAP snippet (freeform ABAP SQL)
 " Context     : reusable pattern
-" Type        : Freeform ABAP SQL snippet
+" Lifecycle   : CURRENT / RECOMMENDED. ABAP SQL with escaped host variables.
 " Module      : BC (cross-application, user master)
 " Business Object : User
 " ----------------------------------------------------------------------------
