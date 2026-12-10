@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_SumPricingElement
 //               (root view entity, conditional SUM aggregation)
 // Module      : SD
@@ -57,6 +61,8 @@ define root view entity ZSM_I_SumPricingElement
           case
             when _PricingElement.ConditionInactiveReason  is initial
              and _PricingElement.ConditionIsForStatistics is initial
+             // configuration: MWST is the tax condition type of a standard
+             // pricing procedure; use yours.
              and _PricingElement.ConditionType             = 'MWST'
             then
               case
@@ -72,6 +78,3 @@ where _BillingDocument.BillingDocumentIsCancelled is initial
 
 group by BillingDocument,
          _BillingDocument.TransactionCurrency
-
-// Type    : complete CDS (view entity)
-// Context : reusable pattern
