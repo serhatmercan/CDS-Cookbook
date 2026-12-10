@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_BANK_REFERENCE  (value help view)
+// CDS        : ZSM_I_BankReference  (value help view)
 // Module      : FI
 // Business Object : Currency
 // ----------------------------------------------------------------------------
@@ -28,7 +28,7 @@
 
 @Search.searchable: true
 
-define view entity ZSM_I_BANK_REFERENCE
+define view entity ZSM_I_BankReference
   as select from tcurc as T1
 
     inner join   tcurt as T2
