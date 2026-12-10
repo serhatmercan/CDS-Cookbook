@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_UsernameVH
 // Module     : BC (cross-application, user master)
 // Business Object : SAP User
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help over SAP user names, restricted to dialog users that are not
