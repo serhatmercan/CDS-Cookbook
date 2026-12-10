@@ -67,7 +67,7 @@ Organised by **mechanism**, which is usually how you search:
 |---|---|
 | Associations, filtered paths (`[1: … ]`), joins | `Standard/**`, `Custom/SD`, `Util/LeftOuterJoin.abap` |
 | Aggregation & grouping | `Util/Max.abap`, `Util/Min.abap`, `Util/Sum.abap`, `Standard/PM`, `Standard/MM` |
-| Parameters (`$parameters`) | `Util/Parameters.abap`, `Custom/ValueHelp/ZSM_I_USER_STATUS_VH.abap`, `AMDP/Function.abap` |
+| Parameters (`$parameters`) | `Util/Parameters.abap`, `Custom/ValueHelp/ZSM_I_UserStatusVH.abap`, `AMDP/Function.abap` |
 | Session variables, client handling | `Standard/**` (`$session.system_language`), `AMDP/**` (client parameter) |
 | Extensions & appends | `Extension/**` |
 | Virtual elements & SADL exits | `Extension/PM/C_ObjPgMaintOrderAndOperation.abap`, `Extension/PM/C_RSHMaintSchedSmltdOp.abap`, `Util/Class.abap` |

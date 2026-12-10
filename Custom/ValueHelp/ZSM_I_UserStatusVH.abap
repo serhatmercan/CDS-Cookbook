@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_USER_STATUS_VH  (value help view)
+// CDS        : ZSM_I_UserStatusVH  (value help view)
 // Module      : PM
 // Business Object : User Status
 // ----------------------------------------------------------------------------
@@ -21,7 +21,7 @@
 
 @Search.searchable: true
 
-define view entity ZSM_I_USER_STATUS_VH
+define view entity ZSM_I_UserStatusVH
   with parameters
     // Status profile is configuration - pass it in instead of hard-coding one.
     p_status_profile : j_stsma
