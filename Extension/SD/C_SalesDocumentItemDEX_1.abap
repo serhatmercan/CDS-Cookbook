@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_SalesDocumentItemDEX_1  (extend view ... with ZSM_I_EXT_SDIDEX)
+// Extension   : C_SalesDocumentItemDEX_1
+//               (extend view ... with ZSM_XV_SalesDocumentItemDEX)
 // Module      : SD
 // Business Object : Sales Document Item (Data Extraction)
 // ----------------------------------------------------------------------------
@@ -17,11 +18,11 @@
 //   - Sales document data extraction / reporting (CDS extraction for BW/analytics)
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_SDIDEX'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_SDIDEX'
 
 @EndUserText.label: 'C_SalesDocumentItemDEX_1 Extend View'
 
-extend view C_SalesDocumentItemDEX_1 with ZSM_I_EXT_SDIDEX
+extend view C_SalesDocumentItemDEX_1 with ZSM_XV_SalesDocumentItemDEX
 
 {
   SalesDocument.PriceListType,
