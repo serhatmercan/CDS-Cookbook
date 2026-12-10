@@ -19,6 +19,7 @@ Fields      :   key POHB.PurchaseOrder,
                     POHB.Currency,
 
                     @Semantics.amount.currencyCode: 'Currency'
+                    // No ELSE: other codes give null, which SUM skips.
                     cast( sum( case 
                                     when POHB.DebitCreditCode = 'H' then POHB.PurchaseOrderAmount * (-1)
                                     when POHB.DebitCreditCode = 'S' then POHB.PurchaseOrderAmount
