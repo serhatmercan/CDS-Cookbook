@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_MaintOrdConfirmationDEX  (extend view ... with ZSM_I_EXT_MOCDEX)
+// Extension   : C_MaintOrdConfirmationDEX
+//               (extend view ... with ZSM_XV_MaintOrdConfDEX)
 // Module      : PM
 // Business Object : Maintenance Order Confirmation (Data Extraction)
 // ----------------------------------------------------------------------------
@@ -21,11 +22,11 @@
 //   - Data extraction / reporting on maintenance order confirmations
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_MOCDEX'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MOCDEX'
 
 @EndUserText.label: 'C_MaintOrdConfirmationDEX Extend View'
 
-extend view C_MaintOrdConfirmationDEX with ZSM_I_EXT_MOCDEX
+extend view C_MaintOrdConfirmationDEX with ZSM_XV_MaintOrdConfDEX
 
 {
   I_MaintenanceOrderConfirmation.MaintenanceActivityType,
