@@ -161,6 +161,30 @@ highlighting stays consistent. CDS DDL files use `//` comments; genuine ABAP fil
   views, classic appends and function-module calls.
 - Always validate against your target system before reuse.
 
+### Tested on
+
+The recipes were activated in **Standard ABAP (SAP_BASIS 758 SP03)** on 2026-12-10. Each recipe
+header carries its own `Activation` line with the result.
+
+| Result | Recipes |
+|---|---|
+| Activated | 32, five of them with stand-ins for objects the recipe assumes but does not contain |
+| Not activated | 12 |
+
+Reasons for the 12:
+
+- **Needs `ZZ_*` appends on SAP tables** — 7 (`Custom/SD` order, delivery and invoice,
+  `Util/Class.abap`, and the extensions of `I_NominationLineItem`, `C_RSHMaintSchedSmltdOp` and
+  `R_MaintenanceItemTP`).
+- **Field or element missing in the test system** — 3 (`Util/Min.abap` and the extensions of
+  `C_SupplierInvoiceList` and `I_LocationAnalysisCube`).
+- **Table types not part of the recipe** — 1 (`Custom/Implementation/Class.abap`).
+- **Element names already added by another extension in the test system** — 1 (the extension of
+  `P_SOTFIELDCATALOG_SALES`).
+
+Not counted: the `Standard/` notes, which are not activatable DDL, the templates, and the two
+snippets `Custom/ValueHelp/ValueHelp-Consumption.abap` and `Util/List.abap`.
+
 ## Adaptation & Security Notes
 
 - These are **patterns, not drop-in solutions**. Adapt names, scope and types to your model.
