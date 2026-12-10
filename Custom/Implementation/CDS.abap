@@ -6,6 +6,9 @@
 // CDS        : ZSM_CE_PurchaseOrder
 // Module     : MM
 // Business Object : Purchase Order (query-provider backed)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+//              with stand-ins for objects not in this repository:
+//              ZSM_CE_PurOrdGoodsMovement, ZSM_I_PurOrdTypeVH
 // ----------------------------------------------------------------------------
 // Description
 //   Custom entity (no database source) exposing purchase order header/item
