@@ -84,10 +84,10 @@ Organised by **mechanism**, which is usually how you search:
 | `Custom/SD/` | Order → delivery → invoice chain (genericised) |
 | `Custom/ValueHelp/` | Custom value helps + a consumption-annotation snippet |
 | `Custom/Implementation/` | Custom entity and its query-provider class |
+| `Custom/BASIS/` | User master reporting view (privacy boundary documented) |
 | `Extension/<MODULE>/` | CDS view extensions; two files pair an extension with its exit class |
 | `AMDP/` | `Function.abap` = table-function contracts, `Class.abap` = SQLScript implementations |
 | `Util/` | Reusable building blocks |
-| `User/` | User master reporting view (privacy boundary documented) |
 | `Util/List.abap` | Loose ABAP SQL snippet |
 
 Most complete artifacts and mixed examples carry a short Type: and Context: line; for Standard/, the folder README carries the default.
