@@ -20,14 +20,15 @@
 "                            ROW_NUMBER de-duplication (OIJNOMI/OIJPEG)
 "   - get_nomi_rows_no     : ROW_NUMBER over a consuming CDS view
 "   - get_risk_docs        : WORKDAYS_BETWEEN over price validity dates
-"   - get_technical_object : recursive CTE walking the functional location
-"                            hierarchy (IFLOT) below a user's assignments
+"   - get_technical_object : bounded level-by-level loop walking the
+"                            functional location hierarchy (IFLOT) below a
+"                            user's assignments
 "   - get_working_days     : bounded calendar read with working-day flags
 "   - workdays_between     : thin wrapper over the WORKDAYS_BETWEEN built-in
 "
 " SQLScript patterns demonstrated
 "   window functions (RANK, ROW_NUMBER) - STRING_AGG with ORDER BY -
-"   common table expressions - recursive CTE hierarchy traversal -
+"   common table expressions - bounded loop hierarchy traversal -
 "   APPLY_FILTER with a generated condition - typed table variables -
 "   HANA date functions (WORKDAYS_BETWEEN, ADD_MONTHS, LAST_DAY,
 "   DATS_ADD_DAYS)
@@ -40,9 +41,17 @@
 "   cross-client read: the CDS layer cannot add it for you.
 "
 " VERSION-DEPENDENT: recursive common table expressions
-"   get_technical_object uses a recursive common table expression
-"   (WITH RECURSIVE). Support depends on the database release. Verify
-"   support on your target database before copying that recipe.
+"   An earlier revision of get_technical_object used a recursive common
+"   table expression (WITH RECURSIVE). The SQLScript check of an AMDP
+"   method rejected it ("incorrect syntax near lt_hier"), so the method
+"   walks the hierarchy in a bounded loop. Whether your database accepts
+"   recursive common table expressions depends on its release.
+"
+" Comment placement
+"   The comments that describe each method sit above its CLASS-METHODS
+"   declaration. Comment blocks between METHOD ... ENDMETHOD blocks of the
+"   implementation are rejected on save ("unknown comments which can't be
+"   stored").
 "
 " Comment-syntax note
 "   This file is ABAP, so ABAP " comments are correct here. Files whose
@@ -59,25 +68,93 @@ CLASS zcl_zsm_amdp DEFINITION
   PUBLIC SECTION.
     INTERFACES if_amdp_marker_hdb.
 
+    " STRING_AGG: collapse the quantity + unit text of every document line into
+    " one comma-separated string per accounting document.
+    " Ledger '0L' is the standard leading ledger, not customer configuration.
     CLASS-METHODS get_quantity_list    FOR TABLE FUNCTION zsm_tf_quantitylist.
+
+    " RANK() window function: newest change document entry per table key.
+    " Object class, table and field name are parameters - the recipe is not
+    " bound to one business object.
     CLASS-METHODS get_change_date      FOR TABLE FUNCTION zsm_tf_changedate.
+
+    " APPLY_FILTER - SECURITY BOUNDARY
+    "
+    " APPLY_FILTER attaches a dynamic WHERE condition to a data source. SAP's
+    " own security documentation names it as an SQL-injection vector when the
+    " condition is combined with input from outside that is not validated
+    " appropriately. Parsing the string is NOT validation.
+    "
+    " Therefore :p_filter_condition must be a condition GENERATED on the ABAP
+    " side from structured input (select-options / RANGE tables), for example
+    " with CL_SHDB_SELTAB=>COMBINE_SELTABS( ), which turns typed selection
+    " tables into a WHERE fragment. Verify the availability and signature of
+    " that class for your target release.
+    "
+    " Never accept a condition string supplied by a consumer, a UI, an OData
+    " query option, or any other external caller and pass it here unchanged.
+    " If you cannot guarantee the string was generated from validated
+    " structured input, do not use this pattern.
     CLASS-METHODS get_material         FOR TABLE FUNCTION zsm_tf_material.
+
+    " Set-based nomination / pegging join.
+    "
+    " Business-rule note: an earlier revision walked every nomination line in a
+    " FOR loop to derive a demand/offer pairing by searching backwards for the
+    " nearest preceding offer item. That rule was project-specific, and two
+    " variants of this method contradicted each other, so the pairing rule is
+    " deliberately NOT reproduced here rather than guessed. What remains is the
+    " structurally safe part: the client-correct OIJNOMI/OIJPEG pegging join
+    " with ROW_NUMBER de-duplication. Add your own pairing rule on top.
     CLASS-METHODS get_nomi_match       FOR TABLE FUNCTION zsm_tf_nomimatch.
+
+    " ROW_NUMBER over a consuming CDS view.
+    " A CDS entity may be used as an AMDP data source and listed in USING.
+    " Dependency: ZSM_I_NomiMatch is the CDS view that consumes
+    " ZSM_TF_NomiMatch and exposes its elements (Client first).
     CLASS-METHODS get_nomi_rows_no     FOR TABLE FUNCTION zsm_tf_nomirows.
+
+    " WORKDAYS_BETWEEN over price validity dates.
+    " The factory calendar is a parameter, not a literal.
+    " "+ 1" makes the interval inclusive of the end date - drop it if your
+    " business definition is exclusive.
+    " Dependency: ZSM_I_RiskDocs exposes the price validity dates per
+    " condition document item, with a Client element.
     CLASS-METHODS get_risk_docs        FOR TABLE FUNCTION zsm_tf_riskdocs.
+
+    " Bounded hierarchy traversal, one level per loop pass.
+    "
+    " Starts from the functional locations assigned to the user in
+    " ZSM_T_USER_TO and descends the IFLOT superior-location hierarchy
+    " (IFLOT-TPLMA points to the superior functional location).
+    "
+    " An earlier revision did this with nested WHILE loops that appended to the
+    " very table they were iterating, read an uninitialised table variable, and
+    " indexed table variables without an emptiness guard. The loop below reads
+    " only the previous level, stops when a level is empty, and terminates on
+    " the depth guard. A recursive CTE (WITH RECURSIVE) was tried instead and
+    " did not pass the SQLScript check.
+    "
+    " Depth is bounded (hlevel < 10) so a cyclic or unexpectedly deep
+    " hierarchy cannot run away. Raise or lower it to fit your hierarchy.
     CLASS-METHODS get_technical_object FOR TABLE FUNCTION zsm_tf_technicalobject.
+
+    " Bounded calendar read with working-day flags.
+    " The date range is a parameter pair: reading the whole calendar view is
+    " not a reasonable reusable default.
+    " IsWorkingDay is a genuine flag here - the result is NOT pre-filtered to
+    " working days, so the caller can use it in either direction.
     CLASS-METHODS get_working_days     FOR TABLE FUNCTION zsm_tf_workingdays.
+
+    " Thin wrapper exposing the WORKDAYS_BETWEEN built-in as a table function,
+    " so plain CDS views can consume it. SELECT ... FROM dummy returns exactly
+    " one row.
     CLASS-METHODS workdays_between     FOR TABLE FUNCTION zsm_tf_workdaysbetween.
 ENDCLASS.
 
 
 CLASS zcl_zsm_amdp IMPLEMENTATION.
 
-  " --------------------------------------------------------------------------
-  " STRING_AGG: collapse the quantity + unit text of every document line into
-  " one comma-separated string per accounting document.
-  " Ledger '0L' is the standard leading ledger, not customer configuration.
-  " --------------------------------------------------------------------------
   METHOD get_quantity_list BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                            OPTIONS READ-ONLY
                            USING acdoca t006a.
@@ -117,11 +194,6 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " RANK() window function: newest change document entry per table key.
-  " Object class, table and field name are parameters - the recipe is not
-  " bound to one business object.
-  " --------------------------------------------------------------------------
   METHOD get_change_date BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                          OPTIONS READ-ONLY
                          USING cdhdr cdpos.
@@ -154,36 +226,18 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " APPLY_FILTER - SECURITY BOUNDARY
-  "
-  " APPLY_FILTER attaches a dynamic WHERE condition to a data source. SAP's
-  " own security documentation names it as an SQL-injection vector when the
-  " condition is combined with input from outside that is not validated
-  " appropriately. Parsing the string is NOT validation.
-  "
-  " Therefore :p_filter_condition must be a condition GENERATED on the ABAP
-  " side from structured input (select-options / RANGE tables), for example
-  " with CL_SHDB_SELTAB=>COMBINE_SELTABS( ), which turns typed selection
-  " tables into a WHERE fragment. Verify the availability and signature of
-  " that class for your target release.
-  "
-  " Never accept a condition string supplied by a consumer, a UI, an OData
-  " query option, or any other external caller and pass it here unchanged.
-  " If you cannot guarantee the string was generated from validated
-  " structured input, do not use this pattern.
-  " --------------------------------------------------------------------------
   METHOD get_material BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                       OPTIONS READ-ONLY
                       USING mara makt.
 
-    RETURN WITH lt_mara AS ( SELECT *
-                               FROM APPLY_FILTER( mara, :p_filter_condition ) )
+    -- APPLY_FILTER is a statement of its own: it cannot be called inside a
+    -- FROM clause ("APPLY_FILTER is unknown").
+    lt_mara = APPLY_FILTER( mara, :p_filter_condition );
 
-           SELECT m.mandt AS Client,
+    RETURN SELECT m.mandt AS Client,
                   m.matnr AS Material,
                   t.maktx AS MaterialName
-             FROM lt_mara AS m
+             FROM :lt_mara AS m
        INNER JOIN makt     AS t
                ON  t.mandt = m.mandt
               AND  t.matnr = m.matnr
@@ -192,17 +246,6 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " Set-based nomination / pegging join.
-  "
-  " Business-rule note: an earlier revision walked every nomination line in a
-  " FOR loop to derive a demand/offer pairing by searching backwards for the
-  " nearest preceding offer item. That rule was project-specific, and two
-  " variants of this method contradicted each other, so the pairing rule is
-  " deliberately NOT reproduced here rather than guessed. What remains is the
-  " structurally safe part: the client-correct OIJNOMI/OIJPEG pegging join
-  " with ROW_NUMBER de-duplication. Add your own pairing rule on top.
-  " --------------------------------------------------------------------------
   METHOD get_nomi_match BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                         OPTIONS READ-ONLY
                         USING oijnomi oijpeg.
@@ -221,14 +264,15 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
 
     -- One pegging record per nomination item; ROW_NUMBER keeps the result
     -- unique when an item carries several pegging entries.
-    lt_peg = SELECT g.mandt AS client,
+    -- OIJPEG names its client column CLIENT, not MANDT.
+    lt_peg = SELECT g.client AS client,
                     g.docno AS docno,
                     g.item  AS item,
                     g.pegid AS pegid,
-                    ROW_NUMBER( ) OVER ( PARTITION BY g.mandt, g.docno, g.item
+                    ROW_NUMBER( ) OVER ( PARTITION BY g.client, g.docno, g.item
                                          ORDER BY g.pegid ) AS peg_row
                FROM oijpeg AS g
-              WHERE g.mandt = :p_client
+              WHERE g.client = :p_client
                 AND g.docno = :p_nomtk;
 
     RETURN SELECT n.client                  AS Client,
@@ -246,12 +290,6 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " ROW_NUMBER over a consuming CDS view.
-  " A CDS entity may be used as an AMDP data source and listed in USING.
-  " Dependency: ZSM_I_NomiMatch is the CDS view that consumes
-  " ZSM_TF_NomiMatch and exposes its elements (Client first).
-  " --------------------------------------------------------------------------
   METHOD get_nomi_rows_no BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                           OPTIONS READ-ONLY
                           USING zsm_i_nomimatch.
@@ -278,14 +316,6 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " WORKDAYS_BETWEEN over price validity dates.
-  " The factory calendar is a parameter, not a literal.
-  " "+ 1" makes the interval inclusive of the end date - drop it if your
-  " business definition is exclusive.
-  " Dependency: ZSM_I_RiskDocs exposes the price validity dates per
-  " condition document item, with a Client element.
-  " --------------------------------------------------------------------------
   METHOD get_risk_docs BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                        OPTIONS READ-ONLY
                        USING zsm_i_riskdocs.
@@ -304,71 +334,55 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " Recursive CTE hierarchy traversal.
-  "
-  " Starts from the functional locations assigned to the user in
-  " ZSM_T_USER_TO and descends the IFLOT superior-location hierarchy
-  " (IFLOT-TPLMA points to the superior functional location).
-  "
-  " An earlier revision did this with nested WHILE loops that appended to the
-  " very table they were iterating, read an uninitialised table variable, and
-  " indexed table variables without an emptiness guard. The recursive CTE
-  " replaces all of that and terminates on the depth guard below.
-  "
-  " Depth is bounded (hlevel < 10) so a cyclic or unexpectedly deep
-  " hierarchy cannot run away. Raise or lower it to fit your hierarchy.
-  " --------------------------------------------------------------------------
   METHOD get_technical_object BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                               OPTIONS READ-ONLY
                               USING zsm_t_user_to iflot.
 
-    RETURN WITH RECURSIVE lt_hier ( client, bname, werks, tplnr, hlevel ) AS (
+    DECLARE lv_level INTEGER := 0;
 
-             -- Anchor: the functional locations directly assigned to the user
-             SELECT u.mandt,
-                    u.bname,
-                    u.werks,
-                    u.tplnr,
-                    0
-               FROM zsm_t_user_to AS u
-         INNER JOIN iflot         AS f
-                 ON  f.mandt = u.mandt
-                AND  f.tplnr = u.tplnr
-              WHERE u.mandt = :p_client
-                AND u.bname = :p_bname
+    -- Anchor: the functional locations directly assigned to the user
+    lt_level = SELECT u.mandt AS client,
+                      u.bname AS bname,
+                      u.werks AS werks,
+                      u.tplnr AS tplnr,
+                      0       AS hlevel
+                 FROM zsm_t_user_to AS u
+           INNER JOIN iflot         AS f
+                   ON  f.mandt = u.mandt
+                  AND  f.tplnr = u.tplnr
+                WHERE u.mandt = :p_client
+                  AND u.bname = :p_bname;
 
-             UNION ALL
+    lt_hier = SELECT * FROM :lt_level;
 
-             -- Recursion: every functional location below the current one
-             SELECT h.client,
-                    h.bname,
-                    h.werks,
-                    f.tplnr,
-                    h.hlevel + 1
-               FROM lt_hier AS h
-         INNER JOIN iflot   AS f
-                 ON  f.mandt = h.client
-                AND  f.tplma = h.tplnr
-              WHERE h.hlevel < 10
-           )
+    -- One level per pass: every functional location below the previous level
+    WHILE :lv_level < 10 AND NOT IS_EMPTY( :lt_level ) DO
+      lv_level = :lv_level + 1;
 
-           SELECT client AS Client,
+      lt_level = SELECT h.client   AS client,
+                        h.bname    AS bname,
+                        h.werks    AS werks,
+                        f.tplnr    AS tplnr,
+                        :lv_level  AS hlevel
+                   FROM :lt_level AS h
+             INNER JOIN iflot     AS f
+                     ON  f.mandt = h.client
+                    AND  f.tplma = h.tplnr;
+
+      lt_hier = SELECT * FROM :lt_hier
+                UNION ALL
+                SELECT * FROM :lt_level;
+    END WHILE;
+
+    RETURN SELECT client AS Client,
                   bname  AS UserName,
                   werks  AS Plant,
                   tplnr  AS FunctionalLocation,
                   hlevel AS HierarchyLevel
-             FROM lt_hier;
+             FROM :lt_hier;
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " Bounded calendar read with working-day flags.
-  " The date range is a parameter pair: reading the whole calendar view is
-  " not a reasonable reusable default.
-  " IsWorkingDay is a genuine flag here - the result is NOT pre-filtered to
-  " working days, so the caller can use it in either direction.
-  " --------------------------------------------------------------------------
   METHOD get_working_days BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                           OPTIONS READ-ONLY
                           USING i_calendardate.
@@ -398,11 +412,6 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
   ENDMETHOD.
 
 
-  " --------------------------------------------------------------------------
-  " Thin wrapper exposing the WORKDAYS_BETWEEN built-in as a table function,
-  " so plain CDS views can consume it. SELECT ... FROM dummy returns exactly
-  " one row.
-  " --------------------------------------------------------------------------
   METHOD workdays_between BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                           OPTIONS READ-ONLY.
 
