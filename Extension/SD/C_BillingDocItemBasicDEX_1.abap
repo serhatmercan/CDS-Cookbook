@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_BillingDocItemBasicDEX_1  (extend view ... with ZSM_I_EXT_BDIBD)
+// Extension   : C_BillingDocItemBasicDEX_1
+//               (extend view ... with ZSM_XV_BillingDocItemBasicDEX)
 // Module      : SD
 // Business Object : Billing Document Item (Data Extraction)
 // ----------------------------------------------------------------------------
@@ -23,11 +24,11 @@
 //   - Billing document data extraction / reporting (CDS extraction for BW/analytics)
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_BDIBD'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_BDIBD'
 
 @EndUserText.label: 'C_BillingDocItemBasicDEX_1 Extend View'
 
-extend view C_BillingDocItemBasicDEX_1 with ZSM_I_EXT_BDIBD
+extend view C_BillingDocItemBasicDEX_1 with ZSM_XV_BillingDocItemBasicDEX
 
 {
   BillingDocumentItemBasic.ProductHierarchyNode,
