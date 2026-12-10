@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_MaintNotificationTP)
 // Module      : PM
 // Business Object : Maintenance Notification (Transactional Projection)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds Maintenance Activity Type to the Maintenance Notification
