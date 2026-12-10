@@ -59,6 +59,29 @@ Recipes follow CDSGuide's
 and, for ABAP and AMDP code, ABAPGuide's
 [ABAP development rules](https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md).
 
+## For AI Assistants
+
+This repository has no AGENTS.md of its own. Its recipes follow the rule sets of the two guides,
+and an assistant needs those rules plus the cookbook's own conventions.
+
+1. **Rules for CDS sources.** CDSGuide's
+   [CDS development rules](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md),
+   one line per rule in
+   [ai/AGENTS.md of CDSGuide](https://github.com/serhatmercan/CDSGuide/blob/master/ai/AGENTS.md).
+2. **Rules for ABAP and AMDP code.** ABAPGuide's
+   [ABAP development rules](https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md),
+   one line per rule in
+   [ai/AGENTS.md of ABAPGuide](https://github.com/serhatmercan/ABAPGuide/blob/master/ai/AGENTS.md).
+   Each guide's README says how to put its file into your project.
+3. **Cookbook conventions.** [CLAUDE.md](CLAUDE.md) in this repository holds them: object names
+   per ABAPGuide Rule 2.6, the recipe header format, the `Type`, `Context` and lifecycle labels,
+   and the meaning of the `Activation` line.
+4. **Point the assistant to a recipe by path** ("adapt `Util/Sum.abap`, follow CDS Rule 7.1").
+   Have it read the recipe's `Activation` line and any `VERSION-DEPENDENT` section first: a
+   recipe is a pattern to adapt, not code to paste.
+
+[context7.json](context7.json) describes the recipe folders and these conventions for Context7.
+
 ## Pattern Categories
 
 Organised by **mechanism**, which is usually how you search:
