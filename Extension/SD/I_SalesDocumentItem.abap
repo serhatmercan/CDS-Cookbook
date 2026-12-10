@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_SalesDocumentItem)
 // Module      : SD
 // Business Object : Sales Document Item
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds Valuation Type to the Sales Document Item view, read directly from
