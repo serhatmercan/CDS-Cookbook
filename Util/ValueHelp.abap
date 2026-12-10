@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_VehicleSearchVH  (root view entity used as value help / search)
 // Module      : SD
 // Business Object : Vehicle
@@ -34,6 +38,3 @@ define root view entity ZSM_I_VehicleSearchVH
       @Search.defaultSearchElement: true
       oigvt.veh_text
 }
-
-// Type    : complete CDS (view entity)
-// Context : reusable pattern
