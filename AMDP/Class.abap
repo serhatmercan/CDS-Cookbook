@@ -1,7 +1,7 @@
 " ============================================================================
 " Type       : AMDP (class implementing CDS table functions)
 " Context    : reusable pattern
-" Class      : ZSM_CL_AMDP
+" Class      : zcl_zsm_amdp
 " Module     : cross-application
 " ----------------------------------------------------------------------------
 " Description
@@ -50,26 +50,26 @@
 "   AMDP/Function.abap
 " ============================================================================
 
-CLASS zsm_cl_amdp DEFINITION
+CLASS zcl_zsm_amdp DEFINITION
   PUBLIC FINAL
   CREATE PUBLIC.
 
   PUBLIC SECTION.
     INTERFACES if_amdp_marker_hdb.
 
-    CLASS-METHODS get_quantity_list    FOR TABLE FUNCTION zsm_f_quantity_list.
-    CLASS-METHODS get_change_date      FOR TABLE FUNCTION zsm_f_change_date.
-    CLASS-METHODS get_material         FOR TABLE FUNCTION zsm_f_material.
-    CLASS-METHODS get_nomi_match       FOR TABLE FUNCTION zsm_f_nomi_match.
-    CLASS-METHODS get_nomi_rows_no     FOR TABLE FUNCTION zsm_f_nomi_rows.
-    CLASS-METHODS get_risk_docs        FOR TABLE FUNCTION zsm_f_risk_docs.
-    CLASS-METHODS get_technical_object FOR TABLE FUNCTION zsm_f_technical_object.
-    CLASS-METHODS get_working_days     FOR TABLE FUNCTION zsm_f_working_days.
-    CLASS-METHODS workdays_between     FOR TABLE FUNCTION zsm_f_workdays_between.
+    CLASS-METHODS get_quantity_list    FOR TABLE FUNCTION zsm_tf_quantitylist.
+    CLASS-METHODS get_change_date      FOR TABLE FUNCTION zsm_tf_changedate.
+    CLASS-METHODS get_material         FOR TABLE FUNCTION zsm_tf_material.
+    CLASS-METHODS get_nomi_match       FOR TABLE FUNCTION zsm_tf_nomimatch.
+    CLASS-METHODS get_nomi_rows_no     FOR TABLE FUNCTION zsm_tf_nomirows.
+    CLASS-METHODS get_risk_docs        FOR TABLE FUNCTION zsm_tf_riskdocs.
+    CLASS-METHODS get_technical_object FOR TABLE FUNCTION zsm_tf_technicalobject.
+    CLASS-METHODS get_working_days     FOR TABLE FUNCTION zsm_tf_workingdays.
+    CLASS-METHODS workdays_between     FOR TABLE FUNCTION zsm_tf_workdaysbetween.
 ENDCLASS.
 
 
-CLASS zsm_cl_amdp IMPLEMENTATION.
+CLASS zcl_zsm_amdp IMPLEMENTATION.
 
   " --------------------------------------------------------------------------
   " STRING_AGG: collapse the quantity + unit text of every document line into
@@ -247,12 +247,12 @@ CLASS zsm_cl_amdp IMPLEMENTATION.
   " --------------------------------------------------------------------------
   " ROW_NUMBER over a consuming CDS view.
   " A CDS entity may be used as an AMDP data source and listed in USING.
-  " Dependency: ZSM_I_NOMI_MATCH is the CDS view that consumes
-  " ZSM_F_NOMI_MATCH and exposes its elements (Client first).
+  " Dependency: ZSM_I_NomiMatch is the CDS view that consumes
+  " ZSM_TF_NomiMatch and exposes its elements (Client first).
   " --------------------------------------------------------------------------
   METHOD get_nomi_rows_no BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                           OPTIONS READ-ONLY
-                          USING zsm_i_nomi_match.
+                          USING zsm_i_nomimatch.
 
     lt_match = SELECT m.client                     AS client,
                       m.nominationdoc              AS nominationdoc,
@@ -262,7 +262,7 @@ CLASS zsm_cl_amdp IMPLEMENTATION.
                       m.nominationreferencedoctype AS nominationreferencedoctype,
                       ROW_NUMBER( ) OVER ( PARTITION BY m.nominationdoc
                                            ORDER BY m.nominationdocitem ) AS row_no
-                 FROM zsm_i_nomi_match AS m
+                 FROM zsm_i_nomimatch AS m
                 WHERE m.client = :p_client;
 
     RETURN SELECT client                     AS Client,
@@ -281,12 +281,12 @@ CLASS zsm_cl_amdp IMPLEMENTATION.
   " The factory calendar is a parameter, not a literal.
   " "+ 1" makes the interval inclusive of the end date - drop it if your
   " business definition is exclusive.
-  " Dependency: ZSM_I_RISK_DOCS exposes the price validity dates per
+  " Dependency: ZSM_I_RiskDocs exposes the price validity dates per
   " condition document item, with a Client element.
   " --------------------------------------------------------------------------
   METHOD get_risk_docs BY DATABASE FUNCTION FOR HDB LANGUAGE SQLSCRIPT
                        OPTIONS READ-ONLY
-                       USING zsm_i_risk_docs.
+                       USING zsm_i_riskdocs.
 
     RETURN SELECT DISTINCT
                   d.client                                                          AS Client,
@@ -297,7 +297,7 @@ CLASS zsm_cl_amdp IMPLEMENTATION.
                   d.priceenddate                                                    AS PriceEndDate,
                   workdays_between( :p_calendar, d.pricebegindate, d.priceenddate ) + 1
                                                                                     AS WorkingDays
-             FROM zsm_i_risk_docs AS d
+             FROM zsm_i_riskdocs AS d
             WHERE d.client = :p_client;
   ENDMETHOD.
 

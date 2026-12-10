@@ -1,12 +1,12 @@
 // ============================================================================
 // Type       : table function (anthology - several artifacts in one file)
 // Context    : reusable pattern
-// CDS        : ZSM_F_*  (CDS table function definitions)
+// CDS        : ZSM_TF_*  (CDS table function definitions)
 // Module     : cross-application
 // ----------------------------------------------------------------------------
 // Description
 //   The CDS "define table function" contracts (parameters + result structure)
-//   implemented by the AMDP methods in ZSM_CL_AMDP.
+//   implemented by the AMDP methods in zcl_zsm_amdp.
 //   See AMDP/Class.abap for the SQLScript implementations.
 //
 // Anthology note
@@ -47,7 +47,7 @@
 
 @EndUserText.label: 'Quantity list per accounting document'
 
-define table function ZSM_F_QUANTITY_LIST
+define table function ZSM_TF_QuantityList
   with parameters
     @Environment.systemField: #CLIENT
     p_client : abap.clnt,
@@ -70,7 +70,7 @@ define table function ZSM_F_QUANTITY_LIST
     QuantityList : abap.char(255);
   }
 
-  implemented by method zsm_cl_amdp=>get_quantity_list;
+  implemented by method zcl_zsm_amdp=>get_quantity_list;
 
 // ----------------------------------------------------------------------------
 ---
@@ -81,7 +81,7 @@ define table function ZSM_F_QUANTITY_LIST
 
 @EndUserText.label: 'Latest change document date per table key'
 
-define table function ZSM_F_CHANGE_DATE
+define table function ZSM_TF_ChangeDate
   with parameters
     @Environment.systemField: #CLIENT
     p_client       : abap.clnt,
@@ -99,7 +99,7 @@ define table function ZSM_F_CHANGE_DATE
     ChangeTime : abap.tims;
   }
 
-  implemented by method zsm_cl_amdp=>get_change_date;
+  implemented by method zcl_zsm_amdp=>get_change_date;
 
 // ----------------------------------------------------------------------------
 ---
@@ -110,7 +110,7 @@ define table function ZSM_F_CHANGE_DATE
 
 @EndUserText.label: 'Material + description by generated filter condition'
 
-define table function ZSM_F_MATERIAL
+define table function ZSM_TF_Material
   with parameters
     @Environment.systemField: #CLIENT
     p_client           : abap.clnt,
@@ -130,7 +130,7 @@ define table function ZSM_F_MATERIAL
     MaterialName : maktx;
   }
 
-  implemented by method zsm_cl_amdp=>get_material;
+  implemented by method zcl_zsm_amdp=>get_material;
 
 // ----------------------------------------------------------------------------
 ---
@@ -141,7 +141,7 @@ define table function ZSM_F_MATERIAL
 
 @EndUserText.label: 'Nomination demand / offer schedule lines with pegging'
 
-define table function ZSM_F_NOMI_MATCH
+define table function ZSM_TF_NomiMatch
   with parameters
     @Environment.systemField: #CLIENT
     p_client : abap.clnt,
@@ -159,7 +159,7 @@ define table function ZSM_F_NOMI_MATCH
     NominationReferenceDocType : oij_docind;
   }
 
-  implemented by method zsm_cl_amdp=>get_nomi_match;
+  implemented by method zcl_zsm_amdp=>get_nomi_match;
 
 // ----------------------------------------------------------------------------
 ---
@@ -170,7 +170,7 @@ define table function ZSM_F_NOMI_MATCH
 
 @EndUserText.label: 'Row-numbered nomination match result'
 
-define table function ZSM_F_NOMI_ROWS
+define table function ZSM_TF_NomiRows
   with parameters
     @Environment.systemField: #CLIENT
     p_client : abap.clnt
@@ -186,7 +186,7 @@ define table function ZSM_F_NOMI_ROWS
     RowNo                      : abap.int4;
   }
 
-  implemented by method zsm_cl_amdp=>get_nomi_rows_no;
+  implemented by method zcl_zsm_amdp=>get_nomi_rows_no;
 
 // ----------------------------------------------------------------------------
 ---
@@ -197,7 +197,7 @@ define table function ZSM_F_NOMI_ROWS
 
 @EndUserText.label: 'Working days between price validity dates'
 
-define table function ZSM_F_RISK_DOCS
+define table function ZSM_TF_RiskDocs
   with parameters
     @Environment.systemField: #CLIENT
     p_client   : abap.clnt,
@@ -216,7 +216,7 @@ define table function ZSM_F_RISK_DOCS
     WorkingDays    : abap.int4;
   }
 
-  implemented by method zsm_cl_amdp=>get_risk_docs;
+  implemented by method zcl_zsm_amdp=>get_risk_docs;
 
 // ----------------------------------------------------------------------------
 ---
@@ -227,7 +227,7 @@ define table function ZSM_F_RISK_DOCS
 
 @EndUserText.label: 'Technical objects assigned to a user, incl. sub-hierarchy'
 
-define table function ZSM_F_TECHNICAL_OBJECT
+define table function ZSM_TF_TechnicalObject
   with parameters
     @Environment.systemField: #CLIENT
     p_client : abap.clnt,
@@ -243,7 +243,7 @@ define table function ZSM_F_TECHNICAL_OBJECT
     HierarchyLevel    : abap.int4;
   }
 
-  implemented by method zsm_cl_amdp=>get_technical_object;
+  implemented by method zcl_zsm_amdp=>get_technical_object;
 
 // ----------------------------------------------------------------------------
 ---
@@ -254,7 +254,7 @@ define table function ZSM_F_TECHNICAL_OBJECT
 
 @EndUserText.label: 'Working-day flags per calendar date'
 
-define table function ZSM_F_WORKING_DAYS
+define table function ZSM_TF_WorkingDays
   with parameters
     @Environment.systemField: #CLIENT
     p_client     : abap.clnt,
@@ -276,7 +276,7 @@ define table function ZSM_F_WORKING_DAYS
     IsWorkingDay       : abap.int4;
   }
 
-  implemented by method zsm_cl_amdp=>get_working_days;
+  implemented by method zcl_zsm_amdp=>get_working_days;
 
 // ----------------------------------------------------------------------------
 ---
@@ -287,7 +287,7 @@ define table function ZSM_F_WORKING_DAYS
 
 @EndUserText.label: 'Working days between two dates'
 
-define table function ZSM_F_WORKDAYS_BETWEEN
+define table function ZSM_TF_WorkdaysBetween
   with parameters
     @Environment.systemField: #CLIENT
     p_client   : abap.clnt,
@@ -304,4 +304,4 @@ define table function ZSM_F_WORKDAYS_BETWEEN
     WorkingDays : abap.int4;
   }
 
-  implemented by method zsm_cl_amdp=>workdays_between;
+  implemented by method zcl_zsm_amdp=>workdays_between;
