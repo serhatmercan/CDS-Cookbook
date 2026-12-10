@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension  : I_InspectionLot  (extend view ... with ZSM_I_EXT_IL)
+// Extension  : I_InspectionLot  (extend view ... with ZSM_XV_InspectionLot)
 // Module     : QM
 // Business Object : Inspection Lot
 // ----------------------------------------------------------------------------
@@ -43,11 +43,11 @@
 //   - Inspection lot list/reporting: show the usage-decision status as text
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_IL'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_IL'
 
 @EndUserText.label: 'I_InspectionLot Extend View'
 
-extend view I_InspectionLot with ZSM_I_EXT_IL
+extend view I_InspectionLot with ZSM_XV_InspectionLot
 
   association [0..*] to jest  as _Status
     on  _Status.objnr = $projection.StatusObject
