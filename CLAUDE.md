@@ -62,11 +62,13 @@ cite rules by number.
 ## Code examples
 - Comments: `//` in CDS DDL, `"` in ABAP; never mixed within one object.
   Markdown fences are `` ```abap ``; untagged only for plain-text trees.
-- Placeholders: `ZSM_` plus an infix, upper case in CDS: `ZSM_I_` view,
-  `ZSM_C_` custom entity, `ZSM_F_` table function, `ZSM_CL_` class,
-  `ZSM_I_EXT_` extension, `ZSM_V_` SQL view (max. 16 characters; for
-  append names verify in your system); append fields `ZZ_*`.
-- Existing `ZSD_`, `ZMM_`, `ZPM_` names are not precedent. Renames are done
+- Placeholders per ABAPGuide Rule 2.6, upper case in CDS: `ZSM_I_` view,
+  `ZSM_XV_` extension, `ZSM_TF_` table function, `ZSM_SQ_` SQL view of a
+  classic `define view` (max. 16 characters; for append names verify in
+  your system); ABAP-side names in lower case as the rule writes them,
+  such as `zcl_zsm_` class. Rule 2.6 has no custom-entity row: custom
+  entities keep `ZSM_C_`. Append fields `ZZ_*`.
+- Recipe names that do not follow Rule 2.6 are renamed in the recipe pass,
   per dependency chain in one commit; a rename never changes element aliases.
 - In ABAP and AMDP code, naming per ABAPGuide Rules 2.1–2.6. Existing
   examples are migrated in the planned recipe pass; legacy-labelled
