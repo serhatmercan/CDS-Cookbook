@@ -7,6 +7,7 @@
 //              (extend view ... with ZSM_XV_MaintenanceOrder)
 // Module     : PM
 // Business Object : Maintenance Order
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds order master attributes to the Maintenance Order interface view by
@@ -14,11 +15,11 @@
 //   I_MaintenanceOrder see them without extra joins of their own.
 //
 // Fields Added
-//   MaintenanceOrderType  - _MaintenanceOrderType.MaintenanceOrderType
+//   MaintenanceOrderType  - not added: the base view already exposes it
 //   Plant                 - _MaintenancePlanningPlant.Plant
 //
 // Associations Used
-//   _MaintenanceOrderType, _MaintenancePlanningPlant (existing, standard)
+//   _MaintenancePlanningPlant (existing, standard)
 //
 // Patterns demonstrated
 //   - reaching fields through the extended view's own associations, which
@@ -46,6 +47,7 @@
 extend view I_MaintenanceOrder with ZSM_XV_MaintenanceOrder
 
 {
-  _MaintenanceOrderType.MaintenanceOrderType,
+  // MaintenanceOrderType is not added here: the base view already exposes it
+  // (from AUFK), and an extension element may not repeat a base element name.
   _MaintenancePlanningPlant.Plant
 }
