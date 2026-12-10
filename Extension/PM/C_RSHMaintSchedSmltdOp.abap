@@ -19,7 +19,7 @@
 // Notes
 //   - Implements if_sadl_exit_calc_element_read (CALCULATE) and
 //     if_sadl_exit_filter_transform (MAP_ATOM); filter only applies when
-//     entity is C_RSHMAINTOPERATIONASSIGNMENT
+//     entity is C_RSHMAINTSCHEDSMLTDOP
 //   - Field is @ObjectModel.readOnly: true
 //   - The CDS element name and the structure component the exit class writes
 //     must be the SAME name. An earlier revision declared the element as
@@ -115,7 +115,8 @@ METHOD if_sadl_exit_calc_element_read~calculate.
 * | [!CX!] CX_SADL_EXIT
 * +--------------------------------------------------------------------------------------</SIGNATURE>
   METHOD if_sadl_exit_filter_transform~map_atom.
-    IF iv_element = 'TEXT1' AND iv_entity = 'C_RSHMAINTOPERATIONASSIGNMENT'.
+    " Was C_RSHMAINTOPERATIONASSIGNMENT, which never matched this view.
+    IF iv_element = 'TEXT1' AND iv_entity = 'C_RSHMAINTSCHEDSMLTDOP'.
         ro_condition = cl_sadl_cond_prov_factory_pub=>create_simple_cond_factory( )->element( 'TEXT1' )->equals( iv_value ).
     ENDIF.
   ENDMETHOD.
