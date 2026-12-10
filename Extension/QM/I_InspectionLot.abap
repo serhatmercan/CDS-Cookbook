@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension  : I_InspectionLot  (extend view ... with ZSM_XV_InspectionLot)
 // Module     : QM
 // Business Object : Inspection Lot
@@ -59,6 +61,7 @@ extend view I_InspectionLot with ZSM_XV_InspectionLot
 
 {
   // Active user status of the lot, restricted to the two codes of interest
+  // configuration: E0001 / E0002 are user status codes of one status profile
   _Status[1: stat = 'E0001' or stat = 'E0002' ].stat as UsageDecisionStatus,
 
   // Short texts of those two codes, in the session language
