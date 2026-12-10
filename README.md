@@ -227,15 +227,26 @@ with `zsm` as the placeholder for your namespace: `ZSM_I_` views, `ZSM_CE_` cust
 
 ## Contributing
 
-Small, focused, reversible changes:
+Small, focused, reversible changes; [CLAUDE.md](CLAUDE.md) holds the full conventions.
 
-1. One example (or one closely related group) per commit/PR.
+1. One example (or one closely related group) per commit/PR. A rename follows its dependency
+   chain in one commit and never changes element aliases.
 2. Don't touch unrelated examples in the same change.
-3. **Fix genuine technical defects; don't rewrite working code for style.** Preserve existing
-   aliases, comments and field ordering otherwise.
-4. Never leave knowingly broken syntax in place as "the example" — fix it and note the trap.
-5. Keep the folder-by-module structure, and set `Type:` / `Context:` on new files.
-6. Reference snippets are welcome and don't need to be activatable — label them as such.
+3. **Fix genuine technical defects in place; don't rewrite working code for style.** Note the trap
+   in a comment, and preserve existing aliases, comments and field ordering otherwise.
+4. Never leave knowingly broken syntax in place as "the example".
+5. Start a new file from the folder's `Template.abap`: header with `Type`, `Context`,
+   `Lifecycle`, the object key, `Module` and `Business Object`, wrapped at 79 columns. Add a row
+   to [Pattern Categories](#pattern-categories) for a new pattern, and a
+   `Standard/ValueHelp.txt` row for a new value help.
+6. Use one of the five lifecycle labels and a `VERSION-DEPENDENT: <feature>` section for anything
+   release-sensitive ([Labels and markings](#labels-and-markings)).
+7. Record only what really happened in the `Activation` line: `Standard ABAP (SAP_BASIS <rel>),
+   <date>`, the stand-ins used, or `not activated (<reason>)`. No system names.
+8. No copied SAP source or documentation: `Standard/` holds notes on how an artifact was
+   consumed, and organisational values become `// configuration` parameters.
+9. Reference snippets are welcome and don't need to be activatable — label them
+   `reference snippet`.
 
 ## Related Guides
 
