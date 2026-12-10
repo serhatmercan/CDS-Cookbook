@@ -45,8 +45,8 @@
 "       without inventing logic.
 "
 " Dependencies
-"   ZSM_TT_0001 / ZSM_TT_0002 - table types matching the custom entity
-"   element lists (replace with your own).
+"   zsm_tt_purchase_order / zsm_tt_po_goods_mvmt - table types matching the
+"   custom entity element lists (replace with your own).
 "
 " Paired with
 "   Custom/Implementation/CDS.abap - the custom entity ZSM_CE_PurchaseOrder,
@@ -73,13 +73,13 @@ CLASS zcl_zsm_im_query DEFINITION
         !io_request        TYPE REF TO if_rap_query_request
         !iv_local_currency TYPE waers OPTIONAL
       EXPORTING
-        !et_data           TYPE zsm_tt_0001.
+        !et_data           TYPE zsm_tt_purchase_order.
 
     METHODS _get_goods_movement
       IMPORTING
         !io_filter TYPE REF TO if_rap_query_filter
       EXPORTING
-        !et_data   TYPE zsm_tt_0002.
+        !et_data   TYPE zsm_tt_po_goods_mvmt.
 ENDCLASS.
 
 
