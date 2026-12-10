@@ -59,11 +59,13 @@ define root custom entity ZSM_CE_PurchaseOrder
       @UI.identification: [ { position: 30 } ]
       @UI.lineItem: [ { position: 30, importance: #HIGH } ]
       @UI.selectionField: [ { position: 30 } ]
-  key PurchaseOrder         : vdmpurchaseorder;
+      // The VDM data elements carry an underscore: vdm_purchaseorder and
+      // vdm_purchaseorderitem; the names without it do not exist.
+  key PurchaseOrder         : vdm_purchaseorder;
 
       @UI.identification: [ { position: 190 } ]
       @UI.lineItem: [ { position: 190, importance: #HIGH } ]
-  key PurchaseOrderItem     : vdmpurchaseorderitem;
+  key PurchaseOrderItem     : vdm_purchaseorderitem;
 
       // Text element for the order type, filled by the query provider.
       // An element must never be declared as its own text element.
