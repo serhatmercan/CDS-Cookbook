@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_UsernameVH
 // Module     : BC (cross-application, user master)
 // Business Object : SAP User
