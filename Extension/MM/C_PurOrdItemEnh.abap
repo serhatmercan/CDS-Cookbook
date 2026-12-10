@@ -6,6 +6,9 @@
 // Extension   : C_PurOrdItemEnh  (extend view ... with ZSM_XV_PurOrdItemEnh)
 // Module      : MM
 // Business Object : Purchase Order Item
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+//              with stand-ins for objects not in this repository:
+//              ZSM_I_RFQItem
 // ----------------------------------------------------------------------------
 // Description
 //   Adds the originating Request for Quotation (RFQ) number to the standard
