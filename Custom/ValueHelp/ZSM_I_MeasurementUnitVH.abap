@@ -41,9 +41,10 @@
 define root view entity ZSM_I_MeasurementUnitVH
   as select from    t006  as Unit
 
+    // No mandt condition: a view entity handles the client implicitly and
+    // rejects client fields ("Client field not allowed in view entities").
     left outer join t006a as UnitText
-      on  UnitText.mandt = Unit.mandt
-      and UnitText.msehi = Unit.msehi
+      on  UnitText.msehi = Unit.msehi
       and UnitText.spras = $session.system_language
 
     left outer join t006d as Dimension
