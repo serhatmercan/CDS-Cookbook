@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_TimeVarianceQuery)
 // Module      : MM
 // Business Object : Purchasing Time Variance (Analytics Query)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds Product External ID as a local analytics dimension (rows axis,
