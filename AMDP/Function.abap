@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : table function (anthology - several artifacts in one file)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. Table functions for logic plain CDS
+//              cannot express.
 // CDS        : ZSM_TF_*  (CDS table function definitions)
 // Module     : cross-application
 // ----------------------------------------------------------------------------
@@ -26,13 +28,11 @@
 //     - the implementation restricts every client-dependent table with that
 //       parameter and includes the client column in every join
 //
-//   Release note: some releases also offer
-//   @ClientHandling.algorithm: #SESSION_VARIABLE, where the implementation
-//   must read the client from SESSION_CONTEXT instead of from a parameter. Do
-//   not mix the two mechanisms in one function, and check which combination
-//   your target release supports before copying. The annotation
-//   @ClientDependent is NOT the client annotation for table functions and is
-//   deliberately not used here.
+// VERSION-DEPENDENT: client-handling annotations
+//   Check which client-handling annotations your target release supports
+//   for table functions before copying. The annotation @ClientDependent is
+//   NOT the client annotation for table functions and is deliberately not
+//   used here.
 //
 // Related
 //   AMDP/Class.abap
