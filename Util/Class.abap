@@ -8,7 +8,8 @@
 //   values are calculated at runtime by an ABAP class (ObjectModel.virtualElementCalculatedBy).
 //
 // Common Use Cases
-//   - Pattern for delegating field calculation to ABAP (ZSM_CL_TOTAL_ORDER) instead of SQL, via @ObjectModel.virtualElement
+//   - Pattern for delegating field calculation to ABAP (zcl_zsm_total_order)
+//     instead of SQL, via @ObjectModel.virtualElement
 //
 // Notes
 //   - Virtual elements are declared with dummy CAST literals (0, '00000000'); actual values are supplied by the referenced ABAP class at read time
@@ -22,7 +23,8 @@
 // Type       : complete CDS (view entity)
 // Context    : reusable pattern
 // Dependencies
-//   ZSM_I_SalesOrderItem, ZSM_I_DeliveryItem (Custom/SD), ZSM_CL_TOTAL_ORDER (not in this repo)
+//   ZSM_I_SalesOrderItem, ZSM_I_DeliveryItem (Custom/SD), zcl_zsm_total_order
+//   (not in this repo)
 // ============================================================================
 
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -55,26 +57,26 @@ define root view entity ZSM_I_SalesOrderItemTotals
       Ord.waerk_va,
 
       @ObjectModel.virtualElement: true
-      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZSM_CL_TOTAL_ORDER'
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_TOTAL_ORDER'
       @Semantics.quantity.unitOfMeasure: 'VRKME_VL'
       cast(0 as abap.quan(13,3))    as total_delivered_qty,
 
       @ObjectModel.virtualElement: true
-      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZSM_CL_TOTAL_ORDER'
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_TOTAL_ORDER'
       @Semantics.amount.currencyCode: 'WAERK_VA'
       cast(0 as abap.curr(15,2))    as total_invoiced_amount,
 
       @ObjectModel.virtualElement: true
-      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZSM_CL_TOTAL_ORDER'
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_TOTAL_ORDER'
       cast('00000000' as abap.dats) as first_shipment_date,
 
       @ObjectModel.virtualElement: true
-      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZSM_CL_TOTAL_ORDER'
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_TOTAL_ORDER'
       cast('00000000' as abap.dats) as last_shipment_date,
 
       // Placeholder literals must match the element type: cast a character
       // literal to a character type, not a numeric 0.
       @ObjectModel.virtualElement: true
-      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZSM_CL_TOTAL_ORDER'
+      @ObjectModel.virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_TOTAL_ORDER'
       cast('' as abap.char(20))     as external_reference
 }
