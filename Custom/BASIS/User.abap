@@ -47,6 +47,7 @@
 @AbapCatalog.compiler.compareFilter: true
 @AbapCatalog.preserveKey: true
 
+// No DCL role ships with this recipe; without one, #CHECK restricts nothing.
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'SAP Users'
