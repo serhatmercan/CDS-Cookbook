@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (root view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_MEASUREMENT_UNIT_VH
+// CDS        : ZSM_I_MeasurementUnitVH
 // Module     : MM (IS-OIL relevant selection)
 // Business Object : Unit of Measure
 // ----------------------------------------------------------------------------
@@ -36,7 +36,7 @@
 
 @Search.searchable: true
 
-define root view entity ZSM_I_MEASUREMENT_UNIT_VH
+define root view entity ZSM_I_MeasurementUnitVH
   as select from    t006  as Unit
 
     left outer join t006a as UnitText
