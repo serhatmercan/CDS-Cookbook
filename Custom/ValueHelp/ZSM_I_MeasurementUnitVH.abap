@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (root view entity, value help)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_MeasurementUnitVH
 // Module     : MM (IS-OIL relevant selection)
 // Business Object : Unit of Measure
