@@ -6,6 +6,7 @@
 // Extension  : C_Insplotmng  (extend view ... with ZSM_XV_InspLotMng)
 // Module     : QM
 // Business Object : Inspection Lot Management
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Propagates the status elements added one layer below (by the
