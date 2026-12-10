@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : genericised enterprise pattern
-// Extension  : I_NominationLineItem  (extend view ... with ZSM_I_EXT_NLI)
+// Extension  : I_NominationLineItem
+//              (extend view ... with ZSM_XV_NominationLineItem)
 // Module     : OG (Oil & Gas / TSW Nomination)
 // Business Object : Nomination Line Item
 // ----------------------------------------------------------------------------
@@ -32,11 +33,11 @@
 //     the standard nomination data
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_NLI'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_NLI'
 
 @EndUserText.label: 'I_NominationLineItem Extend View'
 
-extend view I_NominationLineItem with ZSM_I_EXT_NLI
+extend view I_NominationLineItem with ZSM_XV_NominationLineItem
 
   association [0..1] to oijnomi as _Nomination
     on  _Nomination.nomtk = $projection.NominationDoc
