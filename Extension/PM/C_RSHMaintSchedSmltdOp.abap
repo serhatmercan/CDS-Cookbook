@@ -1,15 +1,16 @@
 // ============================================================================
-// Extension   : C_RSHMaintSchedSmltdOp  (extend view ... with ZSM_I_EXT_RSH_MSSO)
+// Extension   : C_RSHMaintSchedSmltdOp
+//               (extend view ... with ZSM_XV_RSHMaintSchedSmltdOp)
 // Module      : PM
 // Business Object : Maintenance Scheduling - Simulated Operation
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a virtual, read-only TextI field carrying a custom operation text
 //   (AFVC-ZZ_TEXT_1), computed and filterable through the SADL exit class
-//   ZSM_CL_RSH_MSSO.
+//   zcl_zsm_rsh_msso.
 //
 // Fields Added
-//   Text1 - virtual element, calculated by ABAP class ZSM_CL_RSH_MSSO
+//   Text1 - virtual element, calculated by ABAP class zcl_zsm_rsh_msso
 //           (joins AFVC on maintorderroutingnumber/operation to read ZZ_TEXT_1)
 //
 // Common Use Cases
@@ -32,23 +33,25 @@
 // Context    : reusable pattern
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_RSH_MSSO'
+// sqlViewAppendName has at most 16 characters; the previous name did not
+// activate.
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_RSH_MSSO'
 @EndUserText.label: 'C_RSHMaintSchedSmltdOp Extend View'
 
-extend view C_RSHMaintSchedSmltdOp with ZSM_I_EXT_RSH_MSSO
+extend view C_RSHMaintSchedSmltdOp with ZSM_XV_RSHMaintSchedSmltdOp
 {
     @ObjectModel: {
-        filter.transformedBy: 'ABAP:ZSM_CL_RSH_MSSO',
+        filter.transformedBy: 'ABAP:ZCL_ZSM_RSH_MSSO',
         readOnly: true,
         virtualElement: true,
-        virtualElementCalculatedBy: 'ABAP:ZSM_CL_RSH_MSSO'
+        virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_RSH_MSSO'
     }
     cast('' as zsm_e_text1) as Text1
 }
 
 ---
 
-CLASS ZSM_CL_RSH_MSSO DEFINITION
+CLASS zcl_zsm_rsh_msso DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
@@ -63,10 +66,10 @@ PROTECTED SECTION.
 PRIVATE SECTION.
 ENDCLASS.
 
-CLASS ZSM_CL_RSH_MSSO IMPLEMENTATION.
+CLASS zcl_zsm_rsh_msso IMPLEMENTATION.
 
 * <SIGNATURE>---------------------------------------------------------------------------------------+
-* | Instance Public Method ZSM_CL_RSH_MSSO->IF_SADL_EXIT_CALC_ELEMENT_READ~CALCULATE
+* | Instance Public Method zcl_zsm_rsh_msso->IF_SADL_EXIT_CALC_ELEMENT_READ~CALCULATE
 * +-------------------------------------------------------------------------------------------------+
 * | [--->] IT_ORIGINAL_DATA               TYPE        STANDARD TABLE
 * | [--->] IT_REQUESTED_CALC_ELEMENTS     TYPE        TT_ELEMENTS
@@ -101,7 +104,7 @@ METHOD if_sadl_exit_calc_element_read~calculate.
   ENDMETHOD.
 
 * <SIGNATURE>---------------------------------------------------------------------------------------+
-* | Instance Public Method ZSM_CL_RSH_MSSO->IF_SADL_EXIT_FILTER_TRANSFORM~MAP_ATOM
+* | Instance Public Method zcl_zsm_rsh_msso->IF_SADL_EXIT_FILTER_TRANSFORM~MAP_ATOM
 * +-------------------------------------------------------------------------------------------------+
 * | [--->] IV_ENTITY                      TYPE        STRING
 * | [--->] IV_ELEMENT                     TYPE        SADL_ENTITY_ELEMENT
