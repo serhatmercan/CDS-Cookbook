@@ -17,6 +17,7 @@
 //   - Average/prorated price calculation for a given period using $parameters.p_datab / p_datbi against condition tables A904/KONP
 // ============================================================================
 
+// No DCL role ships with this recipe; without one, #CHECK restricts nothing.
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Average Price'
