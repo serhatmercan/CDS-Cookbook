@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (root view entity)
 // Context    : genericised enterprise pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_DeliveryItem
 // Module     : SD / LE (with standard IS-OIL license objects)
 // Business Object : Outbound Delivery (header + item, flattened)
@@ -122,6 +124,7 @@ define root view entity ZSM_I_DeliveryItem
       // ---------- Derived: incoterms / POD status marker ----------
       // Concatenates the order incoterms with the item POD status when the
       // order was created under a specific incoterms classification.
+      // configuration: the incoterms value 'DAP'
       case when _Ord.inco1_va = 'DAP' then concat(_Ord.inco1_va, lips.pdsta)
            else                             ''
       end                                                            as incoterms_pod_status,
