@@ -7,6 +7,8 @@
 //               (extend view ... with ZSM_XV_SOTFieldCatalogSales)
 // Module      : SD
 // Business Object : Sales Order Field Catalog (Sales Order Fiori app)
+// Activation : not activated (another extension in the test system already
+//              adds the same element names)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a large set of Sales Document header and item fields (plus their
