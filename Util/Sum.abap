@@ -1,5 +1,5 @@
 // ============================================================================
-// View        : ZSM_I_SUM_PRICING_ELEMENT  (root view entity, conditional SUM aggregation)
+// View        : ZSM_I_SumPricingElement  (root view entity, conditional SUM aggregation)
 // Module      : SD
 // Business Object : Billing Document
 // ----------------------------------------------------------------------------
@@ -15,7 +15,7 @@
 
 @EndUserText.label: 'Invoice List'
 
-define root view entity ZSM_I_SUM_PRICING_ELEMENT
+define root view entity ZSM_I_SumPricingElement
   with parameters
     // Condition types are configuration - pass them in rather than hard-coding
     // one installation's pricing procedure into a reusable pattern.
