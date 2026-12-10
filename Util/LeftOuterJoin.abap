@@ -22,7 +22,7 @@ define root view entity ZSM_I_VEHICLE_ENRICHED
       on  oigvt.vehicle  = oigv.vehicle
       and oigvt.language = $session.system_language
 
-    left outer join zsm_i_max_validity as i0001
+    left outer join ZSM_I_MaxValidity as i0001
       on i0001.plate = oigv.vehicle
 
     left outer join vbrk

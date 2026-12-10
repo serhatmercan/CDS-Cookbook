@@ -1,5 +1,5 @@
 // ============================================================================
-// View        : ZSM_I_MAX_VALIDITY  (root view entity with MAX aggregation)
+// View        : ZSM_I_MaxValidity  (root view entity with MAX aggregation)
 // Module      : N/A
 // Business Object : N/A
 // ----------------------------------------------------------------------------
@@ -17,7 +17,7 @@
 
 @Metadata.ignorePropagatedAnnotations: true
 
-define root view entity ZSM_I_MAX_VALIDITY
+define root view entity ZSM_I_MaxValidity
   as select from ZSM_T_VALIDITY
 
 {
