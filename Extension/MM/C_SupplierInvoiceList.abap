@@ -7,6 +7,8 @@
 //               (extend view ... with ZSM_XV_SupplierInvoiceList)
 // Module      : MM
 // Business Object : Supplier Invoice
+// Activation : not activated (C_SupplierInvoiceListCalc has no BusinessArea
+//              element in the test system)
 // ----------------------------------------------------------------------------
 // Description
 //   Exposes Business Area on the Supplier Invoice List with value help,
