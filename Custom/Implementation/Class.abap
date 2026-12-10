@@ -1,6 +1,8 @@
 " ============================================================================
 " Type       : ABAP snippet (query-provider class recipe)
 " Context    : reusable pattern
+" Lifecycle  : CURRENT / RECOMMENDED. Query provider class for a custom
+"              entity.
 " Class      : zcl_zsm_im_query  (query provider for custom entities)
 " Module     : MM
 " Business Object : Purchase Order
