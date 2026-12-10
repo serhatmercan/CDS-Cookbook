@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension  : C_Insplotmng  (extend view ... with ZSM_I_EXT_IM)
+// Extension  : C_Insplotmng  (extend view ... with ZSM_XV_InspLotMng)
 // Module     : QM
 // Business Object : Inspection Lot Management
 // ----------------------------------------------------------------------------
@@ -27,11 +27,11 @@
 //   - Inspection lot management UI: show the usage-decision status as text
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_IM'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_IM'
 
 @EndUserText.label: 'C_Insplotmng Extend View'
 
-extend view C_Insplotmng with ZSM_I_EXT_IM
+extend view C_Insplotmng with ZSM_XV_InspLotMng
 
 {
   UsageDecisionStatus,
