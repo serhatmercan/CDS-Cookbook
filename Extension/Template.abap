@@ -18,11 +18,11 @@
 //   whether "extend view entity" applies instead of the classic append below.
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_'
 
 @EndUserText.label: '<StandardView> Extend View'
 
-extend view <StandardView> with ZSM_I_EXT_
+extend view <StandardView> with ZSM_XV_
 
 // Declare additional associations here if the fields you need are not
 // reachable through the extended view's own associations.
