@@ -37,6 +37,8 @@ define root view entity ZSM_I_VehicleEnriched
   key oigv.vehicle,
 
       oigvt.veh_text,
-      i0001.begda,
-      i0001.endda
+      // ZSM_I_MaxValidity exposes BeginDate / EndDate, not the table's
+      // begda / endda; the aliases keep this view's element names.
+      i0001.BeginDate as begda,
+      i0001.EndDate   as endda
 }
