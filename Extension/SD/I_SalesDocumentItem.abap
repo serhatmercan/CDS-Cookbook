@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : I_SalesDocumentItem  (extend view ... with ZSM_I_EXT_SDI)
+// Extension   : I_SalesDocumentItem
+//               (extend view ... with ZSM_XV_SalesDocumentItem)
 // Module      : SD
 // Business Object : Sales Document Item
 // ----------------------------------------------------------------------------
@@ -16,11 +17,11 @@
 //   - Sales order item list/reporting: batch/valuation-managed material context
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_SDI'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_SDI'
 
 @EndUserText.label: 'I_SalesDocumentItem Extend View'
 
-extend view I_SalesDocumentItem with ZSM_I_EXT_SDI
+extend view I_SalesDocumentItem with ZSM_XV_SalesDocumentItem
 
 {
   vbap.bwtar as ValuationType
