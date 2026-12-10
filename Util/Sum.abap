@@ -7,6 +7,7 @@
 //               (root view entity, conditional SUM aggregation)
 // Module      : SD
 // Business Object : Billing Document
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for conditional SUM aggregation over pricing elements
