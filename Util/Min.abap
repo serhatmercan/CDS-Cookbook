@@ -7,6 +7,8 @@
 //               (root view entity with MIN + CASE aggregation)
 // Module      : SD
 // Business Object : Billing Item
+// Activation  : not activated (the test system lacks the IS-OIL billing fields
+//               on VBRP)
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a conditional MIN aggregation (MIN of a value only
