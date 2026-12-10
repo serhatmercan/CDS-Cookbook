@@ -19,7 +19,7 @@
     "Every recipe header has Type, Context and Lifecycle lines. Lifecycle uses exactly one of five labels: CURRENT / RECOMMENDED, CLASSIC BUT STILL RELEVANT, LEGACY / HISTORICAL REFERENCE, ABAP CLOUD / MODERN CONTEXT, VERSION-DEPENDENT.",
     "A release-sensitive detail is flagged in a VERSION-DEPENDENT: <feature> header section; P_ and R_ artifacts always carry one.",
     "The Activation header line states where the recipe was activated (Standard ABAP with the SAP_BASIS release and the date), names any stand-ins used for objects outside the repository, or gives the reason it was not activated.",
-    "Organisational and Customizing values are parameters marked // configuration; SAP domain-value literals are named as such. Replace them with your own values.",
+    "Organisational and Customizing values stay in place as literals, marked // configuration (-- configuration in SQLScript); a parameter is used only where the recipe already has one. SAP domain-value literals are named as such. Replace the marked values with your own.",
     "Classic define view and extend view recipes are kept on purpose for on-premise systems and labelled CLASSIC BUT STILL RELEVANT; do not rewrite them into view-entity syntax for style.",
     "No DCL roles ship with the recipes. #NOT_REQUIRED is not protection, and #CHECK restricts nothing until you write a DCL role.",
     "In AMDP, restrict every client-dependent table by the client parameter, and use APPLY_FILTER only with a condition generated from validated ABAP input.",
