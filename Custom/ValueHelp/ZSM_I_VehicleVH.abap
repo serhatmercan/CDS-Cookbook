@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_VEHICLE_VH  (root value help view)
+// CDS        : ZSM_I_VehicleVH  (root value help view)
 // Module      : MM (IS-OIL)
 // Business Object : Vehicle
 // ----------------------------------------------------------------------------
@@ -26,7 +26,7 @@
 
 @Search.searchable: true
 
-define root view entity ZSM_I_VEHICLE_VH
+define root view entity ZSM_I_VehicleVH
   as select from oigv
 
     inner join   oigvt
