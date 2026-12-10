@@ -1,5 +1,5 @@
 // ============================================================================
-// View        : ZSM_I_MIN_LICENSE_DATE  (root view entity with MIN + CASE aggregation)
+// View        : ZSM_I_MinLicenseDate  (root view entity with MIN + CASE aggregation)
 // Module      : SD
 // Business Object : Billing Item
 // ----------------------------------------------------------------------------
@@ -19,7 +19,7 @@
 
 @EndUserText.label: 'Minimum'
 
-define root view entity ZSM_I_MIN_LICENSE_DATE
+define root view entity ZSM_I_MinLicenseDate
   with parameters
     // License type is configuration - pass it in.
     p_license_type : oih_lictp
