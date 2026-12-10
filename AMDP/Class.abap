@@ -5,6 +5,9 @@
 "              CDS cannot express.
 " Class      : zcl_zsm_amdp
 " Module     : cross-application
+" Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+"              with stand-ins for objects not in this repository:
+"              ZSM_I_NomiMatch, ZSM_I_RiskDocs, zsm_t_user_to
 " ----------------------------------------------------------------------------
 " Description
 "   AMDP class (IF_AMDP_MARKER_HDB) holding the SQLScript implementations of
