@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_TimeVarianceQuery  (extend view ... with ZSM_I_EXT_TVQ)
+// Extension   : C_TimeVarianceQuery
+//               (extend view ... with ZSM_XV_TimeVarianceQuery)
 // Module      : MM
 // Business Object : Purchasing Time Variance (Analytics Query)
 // ----------------------------------------------------------------------------
@@ -19,11 +20,11 @@
 //   - Analytical query / OData analytics: break down time variance by product
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_TVQ'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_TVQ'
 
 @EndUserText.label: 'C_TimeVarianceQuery Extend View'
 
-extend view C_TimeVarianceQuery with ZSM_I_EXT_TVQ
+extend view C_TimeVarianceQuery with ZSM_XV_TimeVarianceQuery
 
 {
   @AnalyticsDetails.internalName: #LOCAL
