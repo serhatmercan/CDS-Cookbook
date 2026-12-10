@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_ValuationTypeVH
 // Module     : MM
 // Business Object : Material Valuation Type
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help listing material / valuation-area / valuation-type
