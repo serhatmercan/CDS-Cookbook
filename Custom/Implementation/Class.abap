@@ -6,6 +6,8 @@
 " Class      : zcl_zsm_im_query  (query provider for custom entities)
 " Module     : MM
 " Business Object : Purchase Order
+" Activation : not activated (table types zsm_tt_purchase_order /
+"              zsm_tt_po_goods_mvmt are not part of this recipe)
 " ----------------------------------------------------------------------------
 " Description
 "   Implements IF_RAP_QUERY_PROVIDER~SELECT for custom entities that have no
@@ -138,6 +140,7 @@ CLASS zcl_zsm_im_query IMPLEMENTATION.
           lr_matnr  TYPE RANGE OF matnr,
           lr_werks  TYPE RANGE OF werks_d,
           lr_bukrs  TYPE RANGE OF bukrs,
+          lt_data    TYPE zsm_tt_purchase_order,
           lv_orderby TYPE string,
           lv_prefix  TYPE string.
 
@@ -221,7 +224,9 @@ CLASS zcl_zsm_im_query IMPLEMENTATION.
         AND p~werks IN @lr_werks
         AND p~bukrs IN @lr_bukrs
       ORDER BY (lv_orderby)
-      INTO TABLE @DATA(lt_data)
+      " An inline target holds only the selected columns, but the loop below
+      " fills further fields of the table type; select into that type.
+      INTO CORRESPONDING FIELDS OF TABLE @lt_data
       UP TO @lv_top ROWS OFFSET @lv_offset.
 
     IF lt_data IS INITIAL.
