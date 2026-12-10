@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_VehicleVH  (root value help view)
 // Module      : MM (IS-OIL)
 // Business Object : Vehicle
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help listing IS-OIL vehicle master records (OIGV) with vehicle
