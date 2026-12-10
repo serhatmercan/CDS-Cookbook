@@ -1,7 +1,7 @@
 " ============================================================================
 " Type       : ABAP snippet (query-provider class recipe)
 " Context    : reusable pattern
-" Class      : ZSM_CL_IM_QUERY  (query provider for custom entities)
+" Class      : zcl_zsm_im_query  (query provider for custom entities)
 " Module     : MM
 " Business Object : Purchase Order
 " ----------------------------------------------------------------------------
@@ -9,14 +9,12 @@
 "   Implements IF_RAP_QUERY_PROVIDER~SELECT for custom entities that have no
 "   database source, dispatching by entity ID:
 "
-"     ZSM_C_PO       -> _get_data           : freeform SQL over EKKO/EKPO/EKET
-"                                             with request-driven filtering,
-"                                             sorting and paging, plus payment
-"                                             terms / document type text
-"                                             enrichment and optional
-"                                             reporting-currency conversion
-"     ZSM_C_PO_ITEM  -> _get_goods_movement : material document lookup joined
-"                                             to movement type texts
+"     ZSM_CE_PurchaseOrder -> _get_data
+"       freeform SQL over EKKO/EKPO/EKET with request-driven filtering,
+"       sorting and paging, plus payment terms / document type text
+"       enrichment and optional reporting-currency conversion
+"     ZSM_CE_PurOrdGoodsMovement -> _get_goods_movement
+"       material document lookup joined to movement type texts
 "
 " Patterns demonstrated
 "   - IF_RAP_QUERY_PROVIDER~SELECT with entity dispatch
@@ -51,11 +49,11 @@
 "   element lists (replace with your own).
 "
 " Paired with
-"   Custom/Implementation/CDS.abap - the custom entity ZSM_C_PO, which
-"   declares @ObjectModel.query.implementedBy: 'ABAP:ZSM_CL_IM_QUERY'.
+"   Custom/Implementation/CDS.abap - the custom entity ZSM_CE_PurchaseOrder,
+"   which declares @ObjectModel.query.implementedBy: 'ABAP:ZCL_ZSM_IM_QUERY'.
 " ============================================================================
 
-CLASS zsm_cl_im_query DEFINITION
+CLASS zcl_zsm_im_query DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
@@ -64,8 +62,8 @@ CLASS zsm_cl_im_query DEFINITION
     INTERFACES if_rap_query_provider.
 
   PRIVATE SECTION.
-    CONSTANTS: c_entity_header TYPE string VALUE 'ZSM_C_PO',
-               c_entity_item   TYPE string VALUE 'ZSM_C_PO_ITEM'.
+    CONSTANTS: c_entity_header TYPE string VALUE 'ZSM_CE_PURCHASEORDER',
+               c_entity_item   TYPE string VALUE 'ZSM_CE_PURORDGOODSMOVEMENT'.
 
     " Fallback page size used when the request does not supply a positive one.
     CONSTANTS c_max_page_size TYPE i VALUE 1000.
@@ -85,14 +83,14 @@ CLASS zsm_cl_im_query DEFINITION
 ENDCLASS.
 
 
-CLASS zsm_cl_im_query IMPLEMENTATION.
+CLASS zcl_zsm_im_query IMPLEMENTATION.
 
   METHOD if_rap_query_provider~select.
     " Total record count note
     "   SET_TOTAL_NUMBER_OF_RECORDS( ) below counts the rows already returned
-    "   by the read method. For ZSM_C_PO the read is paged in the database, so
-    "   the value reports the page, not the full hit count. This is a
-    "   simplified cookbook example. A productive
+    "   by the read method. For ZSM_CE_PurchaseOrder the read is paged in the
+    "   database, so the value reports the page, not the full hit count. This
+    "   is a simplified cookbook example. A productive
     "   implementation should determine the total count before paging (for
     "   example with a separate COUNT(*) SELECT using the same WHERE clause)
     "   whenever the consumer requests it.

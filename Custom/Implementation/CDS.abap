@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (root custom entity)
 // Context    : reusable pattern
-// CDS        : ZSM_C_PO
+// CDS        : ZSM_CE_PurchaseOrder
 // Module     : MM
 // Business Object : Purchase Order (query-provider backed)
 // ----------------------------------------------------------------------------
@@ -22,10 +22,10 @@
 //   - @UI selection/line-item/identification annotations on a custom entity
 //
 // Structure note
-//   ZSM_C_PO is the ROOT. A root entity must not declare an association to
-//   parent, and must not point one at itself. The child entity
-//   ZSM_C_PO_ITEM (not part of this repository) carries
-//   "association to parent ZSM_C_PO".
+//   ZSM_CE_PurchaseOrder is the ROOT. A root entity must not declare an
+//   association to parent, and must not point one at itself. The child
+//   entity ZSM_CE_PurOrdGoodsMovement (not part of this repository) carries
+//   "association to parent ZSM_CE_PurchaseOrder".
 //
 // Paired with
 //   Custom/Implementation/Class.abap - the IF_RAP_QUERY_PROVIDER
@@ -34,9 +34,9 @@
 
 @EndUserText.label: 'Custom CDS Entity'
 
-@ObjectModel.query.implementedBy: 'ABAP:ZSM_CL_IM_QUERY'
+@ObjectModel.query.implementedBy: 'ABAP:ZCL_ZSM_IM_QUERY'
 
-define root custom entity ZSM_C_PO
+define root custom entity ZSM_CE_PurchaseOrder
 {
       @Consumption.valueHelpDefinition: [ { entity: { name: 'I_CompanyCodeStdVH', element: 'CompanyCode' } } ]
       @Search.defaultSearchElement: true
@@ -75,5 +75,5 @@ define root custom entity ZSM_C_PO
       FirstDate             : datum;
 
       // The child entity declares the matching "association to parent".
-      _Item                 : composition [0..*] of ZSM_C_PO_ITEM;
+      _Item                 : composition [0..*] of ZSM_CE_PurOrdGoodsMovement;
 }
