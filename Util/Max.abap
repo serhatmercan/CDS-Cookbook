@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_MaxValidity  (root view entity with MAX aggregation)
 // Module      : N/A
 // Business Object : N/A
@@ -28,6 +32,3 @@ define root view entity ZSM_I_MaxValidity
 }
 
 group by plate
-
-// Type    : complete CDS (view entity)
-// Context : reusable pattern
