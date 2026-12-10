@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : I_DeliveryDocumentItem  (extend view ... with ZSM_I_EXT_DDI)
+// Extension   : I_DeliveryDocumentItem
+//               (extend view ... with ZSM_XV_DeliveryDocumentItem)
 // Module      : SD
 // Business Object : Delivery Document Item
 // ----------------------------------------------------------------------------
@@ -38,11 +39,11 @@
 //     without extra app-level navigation
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_DDI'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_DDI'
 
 @EndUserText.label: 'I_DeliveryDocumentItem Extend View'
 
-extend view I_DeliveryDocumentItem with ZSM_I_EXT_DDI
+extend view I_DeliveryDocumentItem with ZSM_XV_DeliveryDocumentItem
 
 {
   lips.bwtar                                             as ValuationType,
