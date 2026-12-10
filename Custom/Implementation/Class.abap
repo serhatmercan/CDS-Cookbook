@@ -49,8 +49,15 @@
 "       without inventing logic.
 "
 " Dependencies
-"   zsm_tt_purchase_order / zsm_tt_po_goods_mvmt - table types matching the
-"   custom entity element lists (replace with your own).
+"   zsm_tt_purchase_order / zsm_tt_po_goods_mvmt - table types whose rows
+"   hold every field the methods fill (replace them with your own):
+"     zsm_tt_purchase_order: ebeln, ebelp, etenr, bedat, bsart, aedat, lifnr,
+"       zterm, matnr, txz01, werks, lgort, menge, peinh, eindt, emenge,
+"       meins, netpr, netwr, waers, bukrs, elikz (selected) and emeins,
+"       ewaers, batxt, ztag1, neindt, enetwr, waers_loc, netpr_loc,
+"       netwr_loc, enetwr_loc (filled in the enrichment loop)
+"     zsm_tt_po_goods_mvmt: ebeln, ebelp, budat, bwart, btext_l, stock_qty,
+"       meins, mblnr, mjahr, zeile
 "
 " Paired with
 "   Custom/Implementation/CDS.abap - the custom entity ZSM_CE_PurchaseOrder,
