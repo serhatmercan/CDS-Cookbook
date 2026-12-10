@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_DeliveryDocumentItem)
 // Module      : SD
 // Business Object : Delivery Document Item
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a broad set of delivery, sales-reference and org-unit fields to the
