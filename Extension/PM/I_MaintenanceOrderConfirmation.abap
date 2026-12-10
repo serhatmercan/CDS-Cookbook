@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : I_MaintenanceOrderConfirmation  (extend view ... with ZSM_I_EXT_MOC)
+// Extension   : I_MaintenanceOrderConfirmation
+//               (extend view ... with ZSM_XV_MaintOrderConfirmation)
 // Module      : PM
 // Business Object : Maintenance Order Confirmation
 // ----------------------------------------------------------------------------
@@ -24,11 +25,11 @@
 //     without extra navigation
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_MOC'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MOC'
 
 @EndUserText.label: 'I_MaintenanceOrderConfirmation Extend View'
 
-extend view I_MaintenanceOrderConfirmation with ZSM_I_EXT_MOC
+extend view I_MaintenanceOrderConfirmation with ZSM_XV_MaintOrderConfirmation
 
 {
   _ActualWorkCenter.WorkCenter,
