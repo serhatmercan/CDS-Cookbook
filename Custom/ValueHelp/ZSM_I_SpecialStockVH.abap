@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_SPECIAL_STOCK_VH  (root value help view)
+// CDS        : ZSM_I_SpecialStockVH  (root value help view)
 // Module      : MM
 // Business Object : Special Stock Indicator
 // ----------------------------------------------------------------------------
@@ -21,7 +21,7 @@
 
 @Search.searchable: true
 
-define root view entity ZSM_I_SPECIAL_STOCK_VH
+define root view entity ZSM_I_SpecialStockVH
   as select distinct from t148  as t1
 
     left outer join       t148t as t2
