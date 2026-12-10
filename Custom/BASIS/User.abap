@@ -1,8 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (classic define view)
 // Context    : reusable pattern
-// View       : ZUSERS  (SAP user master data view)
-// Module     : BC
+// View       : ZSM_I_UserMaster  (SAP user master data view)
+// Module     : BASIS
 // Business Object : SAP User
 // ----------------------------------------------------------------------------
 // Description
@@ -41,7 +41,7 @@
 //   - User inventory / licence-type reporting, lock and validity review
 // ============================================================================
 
-@AbapCatalog.sqlViewName: 'ZSMVUSERS'
+@AbapCatalog.sqlViewName: 'ZSM_SQ_USERS'
 @AbapCatalog.compiler.compareFilter: true
 @AbapCatalog.preserveKey: true
 
@@ -49,7 +49,7 @@
 
 @EndUserText.label: 'SAP Users'
 
-define view ZUSERS
+define view ZSM_I_UserMaster
   as select from    usr02
 
     left outer join usr21
