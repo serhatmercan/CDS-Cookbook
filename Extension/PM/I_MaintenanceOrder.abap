@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension  : I_MaintenanceOrder  (extend view ... with ZSM_I_EXT_MO)
+// Extension  : I_MaintenanceOrder
+//              (extend view ... with ZSM_XV_MaintenanceOrder)
 // Module     : PM
 // Business Object : Maintenance Order
 // ----------------------------------------------------------------------------
@@ -36,11 +37,11 @@
 //   - Maintenance order reporting: order type / planning plant without extra joins
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_MO'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MO'
 
 @EndUserText.label: 'I_MaintenanceOrder Extend View'
 
-extend view I_MaintenanceOrder with ZSM_I_EXT_MO
+extend view I_MaintenanceOrder with ZSM_XV_MaintenanceOrder
 
 {
   _MaintenanceOrderType.MaintenanceOrderType,
