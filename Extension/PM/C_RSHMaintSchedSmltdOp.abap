@@ -1,4 +1,9 @@
 // ============================================================================
+// Type       : extension + ABAP snippet (paired recipe, see the "---"
+//              separator)
+// Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension   : C_RSHMaintSchedSmltdOp
 //               (extend view ... with ZSM_XV_RSHMaintSchedSmltdOp)
 // Module      : PM
@@ -28,9 +33,6 @@
 //   - This file is an anthology: the CDS extension above the "---" separator
 //     and the exit class below it are two separate objects. Create them as two
 //     sources; they are kept together because neither works without the other.
-//
-// Type       : extension + ABAP snippet (paired recipe, see the "---" separator)
-// Context    : reusable pattern
 // ============================================================================
 
 // sqlViewAppendName has at most 16 characters; the previous name did not
