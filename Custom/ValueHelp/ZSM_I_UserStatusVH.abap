@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_UserStatusVH  (value help view)
 // Module      : PM
 // Business Object : User Status
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help built on standard I_UserStatusText, filtered to the current
