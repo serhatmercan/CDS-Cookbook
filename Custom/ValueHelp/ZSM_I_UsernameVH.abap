@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
-// CDS        : ZSM_I_USERNAME_VH
+// CDS        : ZSM_I_UsernameVH
 // Module     : BC (cross-application, user master)
 // Business Object : SAP User
 // ----------------------------------------------------------------------------
@@ -38,7 +38,7 @@
 
 @Search.searchable: true
 
-define view entity ZSM_I_USERNAME_VH
+define view entity ZSM_I_UsernameVH
   as select from    user_addr as UserAddress
 
     inner join      usr02     as Logon
