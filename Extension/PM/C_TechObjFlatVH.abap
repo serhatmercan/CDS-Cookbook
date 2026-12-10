@@ -6,6 +6,9 @@
 // Extension   : C_TechObjFlatVH  (extend view ... with ZSM_XV_TechObjFlatVH)
 // Module      : PM
 // Business Object : Technical Object (Value Help)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+//              with stand-ins for objects not in this repository:
+//              ZSM_I_UserTechObjAssgmt, ZSM_I_SuperiorTechObject
 // ----------------------------------------------------------------------------
 // Description
 //   Restricts/enriches the flat Technical Object value help by resolving the
@@ -33,7 +36,10 @@
 
 extend view C_TechObjFlatVH with ZSM_XV_TechObjFlatVH
 
-  association [0..*] to ZSM_I_UserTechObjAssgmt as I0001
+  // An extend view may not read a field through a to-many association: it
+  // would change the row count of the base view. The user / top object pair
+  // must therefore be unique in ZSM_I_UserTechObjAssgmt.
+  association [0..1] to ZSM_I_UserTechObjAssgmt as I0001
     on  I0001.bname = $session.user
     and (   I0001.TopTplnr = $projection.SuperiorTechnicalObject
          or (I0001.TopTplnr = $projection.TechnicalObject and $projection.SuperiorTechnicalObject = ''))
