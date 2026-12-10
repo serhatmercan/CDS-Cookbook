@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : C_MaintNotificationTP  (extend view ... with ZSM_I_EXT_MN_TP)
+// Extension   : C_MaintNotificationTP
+//               (extend view ... with ZSM_XV_MaintNotificationTP)
 // Module      : PM
 // Business Object : Maintenance Notification (Transactional Projection)
 // ----------------------------------------------------------------------------
@@ -16,11 +17,11 @@
 //   - Maintenance Notification app: display/filter by activity type
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_MN_TP'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MN_TP'
 
 @EndUserText.label: 'C_MaintNotificationTP Extend View'
 
-extend view C_MaintNotificationTP with ZSM_I_EXT_MN_TP
+extend view C_MaintNotificationTP with ZSM_XV_MaintNotificationTP
 
 {
   _MaintNotificationTP.MaintenanceActivityType
