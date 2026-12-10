@@ -3,6 +3,9 @@
 .idea/
 .vscode/
 
+# Assistant logs and reports (kept in the central log folder)
+.ai-log/
+
 # OS artifacts
 .DS_Store
 Thumbs.db
