@@ -1,4 +1,8 @@
 // ============================================================================
+// Type        : complete CDS (view entity)
+// Context     : reusable pattern
+// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
+//               CDS views.
 // View        : ZSM_I_SalesOrderItemTotals  (root view entity with ABAP-class-calculated virtual elements)
 // Module      : SD
 // Business Object : Sales Order
@@ -20,8 +24,6 @@
 //     must stay cheap and must not be filterable unless a filter exit is
 //     provided as well (see Extension/PM for that pattern).
 //
-// Type       : complete CDS (view entity)
-// Context    : reusable pattern
 // Dependencies
 //   ZSM_I_SalesOrderItem, ZSM_I_DeliveryItem (Custom/SD), zcl_zsm_total_order
 //   (not in this repo)
