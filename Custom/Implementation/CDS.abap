@@ -45,7 +45,7 @@ define root custom entity ZSM_CE_PurchaseOrder
       @UI.selectionField: [ { position: 10 } ]
   key CompanyCode           : bukrs;
 
-      @Consumption.valueHelpDefinition: [ { entity: { name: 'ZSM_I_BSART', element: 'Bsart' } } ]
+      @Consumption.valueHelpDefinition: [ { entity: { name: 'ZSM_I_PurOrdTypeVH', element: 'Bsart' } } ]
       @ObjectModel.text.element: [ 'PurchaseOrderTypeName' ]
       @Search.defaultSearchElement: true
       @UI.identification: [ { position: 20 } ]
