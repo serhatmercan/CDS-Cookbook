@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_BillingDocExtdItemBasic)
 // Module      : SD
 // Business Object : Billing Document Item (Extended Basic)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds requested delivery date and shipping type from the related Sales
