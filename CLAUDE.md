@@ -73,8 +73,10 @@ cite rules by number.
   examples are migrated in the planned recipe pass; legacy-labelled
   examples keep their construct but use current naming. CDS element
   aliases keep their existing rule.
-- Organisational and Customizing values become parameters marked
-  `// configuration`; SAP domain-value literals are named as such.
+- Organisational and Customizing values stay in place as literals, marked
+  `// configuration` (`-- configuration` in SQLScript); a parameter is used
+  only where the recipe already has one. SAP domain-value literals are named
+  as such.
 - `#NOT_REQUIRED` is never presented as protection; `#CHECK` needs a DCL role.
 - AMDP: restrict every client-dependent table by the client parameter;
   `APPLY_FILTER` only with a condition generated from validated ABAP input.
