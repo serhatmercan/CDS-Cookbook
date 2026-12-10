@@ -144,7 +144,8 @@ Common Use Cases :   - Billing document / revenue reporting with header and item
 
 Related CDS      :   I_BillingDocumentItemBasic, I_BillingDocumentItemPrcgElmnt, I_SalesDocument, I_DeliveryDocument
 
-Notes            :   - Where-clause hardcodes CompanyCode CC01, Division D1, SalesOrganization SO01 and AccountingTransferStatus 'C' (posted only) - limits reuse to that org unit
+Notes            :   - Where keeps AccountingTransferStatus 'C' (SAP domain
+                     value: posted only); organisational scope is left to you.
                      - The to-many _PricingElement path in the projection multiplies rows: one
                      row per condition record per item. Keep it only if that is intended.
                      - Payer tax numbers (Stcd1/Stcd2) remain in this reference because the
