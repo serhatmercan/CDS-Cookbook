@@ -26,9 +26,7 @@ define root view entity ZSM_I_VehicleEnriched
     left outer join ZSM_I_MaxValidity as i0001
       on i0001.plate = oigv.vehicle
 
-    left outer join vbrk
-      on  vbrk.vbeln  = oigv.vehicle
-      and vbrk.fksto != 'X'
+    // A vbrk join on vbeln = vehicle was removed: it projected nothing.
 
 {
   key oigv.vehicle,
