@@ -1,5 +1,5 @@
 // ============================================================================
-// View        : ZSM_I_AVG_CONDITION_PRICE  (root view entity with input parameters)
+// View        : ZSM_I_AvgConditionPrice  (root view entity with input parameters)
 // Module      : SD
 // Business Object : Pricing Condition
 // ----------------------------------------------------------------------------
@@ -16,7 +16,7 @@
 
 @EndUserText.label: 'Average Price'
 
-define root view entity ZSM_I_AVG_CONDITION_PRICE
+define root view entity ZSM_I_AvgConditionPrice
   with parameters
     p_datab          : abap.dats,
     p_datbi          : abap.dats,
