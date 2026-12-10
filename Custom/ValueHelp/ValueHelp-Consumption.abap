@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : reference snippet (annotation fragment - not activatable alone)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. Value-help annotation for a consuming
+//              view.
 // Module     : cross-application
 // Business Object : any
 // ----------------------------------------------------------------------------
