@@ -6,6 +6,7 @@ Using       :   as select from I_MaintOrderOperation_DEX as MOODEX // or MOODEX.
 Fields      :   key MOODEX.MaintOrderRoutingNumber,
                 key MOODEX.MaintenanceOrderRoutingNode,
                 
+                // No ELSE: other units give null and drop out of the sum.
                 sum( case when MOODEX.OperationPlannedWorkUnit = 'MIN' then MOODEX.OperationPlannedWork
                           when MOODEX.OperationPlannedWorkUnit = 'H'   then MOODEX.OperationPlannedWork * 60 end ) as OperationPlannedWork_MIN
 
