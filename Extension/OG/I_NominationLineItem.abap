@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : genericised enterprise pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension  : I_NominationLineItem
 //              (extend view ... with ZSM_XV_NominationLineItem)
 // Module     : OG (Oil & Gas / TSW Nomination)
