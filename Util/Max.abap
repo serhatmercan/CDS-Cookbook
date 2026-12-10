@@ -6,6 +6,9 @@
 // View        : ZSM_I_MaxValidity  (root view entity with MAX aggregation)
 // Module      : N/A
 // Business Object : N/A
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+//               with stand-ins for objects not in this repository:
+//               ZSM_T_VALIDITY
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for grouping by a key field and returning the MAX of
