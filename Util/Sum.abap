@@ -36,12 +36,14 @@ define root view entity ZSM_I_SumPricingElement
       min(BillingDocumentItem)                       as posnr_vf,
 
       @Semantics.amount.currencyCode: 'WAERK'
+      // No ELSE: a row that matches no branch yields null, which SUM skips.
       sum(
         case
           when (    _PricingElement.ConditionInactiveReason  is initial
                 and _PricingElement.ConditionIsForStatistics is initial)
-           and _PricingElement.ConditionType in ( .p_net_cond_1,
-                                                  .p_net_cond_2 )
+           // The $parameters prefix was missing; ".p_net_cond_1" did not parse.
+           and _PricingElement.ConditionType in ( $parameters.p_net_cond_1,
+                                                  $parameters.p_net_cond_2 )
           then
             case
               when ReturnItemProcessingType = 'X' then _PricingElement.ConditionAmount * -1
@@ -50,6 +52,7 @@ define root view entity ZSM_I_SumPricingElement
           end)                 as net_value,
 
       @Semantics.amount.currencyCode: 'WAERK'
+      // No ELSE: a row that matches no branch yields null, which SUM skips.
       sum(
           case
             when _PricingElement.ConditionInactiveReason  is initial
