@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_BillingDocItemBasicDEX)
 // Module      : SD
 // Business Object : Billing Document Item (Data Extraction)
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds delivery/pricing/valuation related fields to the Billing Document
