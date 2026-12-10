@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : P_SOTFIELDCATALOG_SALES  (extend view ... with ZSM_I_EXT_SFC_SALES)
+// Extension   : P_SOTFIELDCATALOG_SALES
+//               (extend view ... with ZSM_XV_SOTFieldCatalogSales)
 // Module      : SD
 // Business Object : Sales Order Field Catalog (Sales Order Fiori app)
 // ----------------------------------------------------------------------------
@@ -28,11 +29,13 @@
 //     list report and ALP variants
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_SFC_SALES'
+// sqlViewAppendName has at most 16 characters; the previous name did not
+// activate.
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_SFC_SALES'
 
 @EndUserText.label: 'P_SOTFIELDCATALOG_SALES Extend View'
 
-extend view P_SOTFIELDCATALOG_SALES with ZSM_I_EXT_SFC_SALES
+extend view P_SOTFIELDCATALOG_SALES with ZSM_XV_SOTFieldCatalogSales
 
 {
   // Sales Document Header
