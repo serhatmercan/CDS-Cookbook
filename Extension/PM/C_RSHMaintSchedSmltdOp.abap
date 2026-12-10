@@ -8,11 +8,12 @@
 //               (extend view ... with ZSM_XV_RSHMaintSchedSmltdOp)
 // Module      : PM
 // Business Object : Maintenance Scheduling - Simulated Operation
+// Activation : not activated (needs ZZ_* appends on SAP tables)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a virtual, read-only TextI field carrying a custom operation text
-//   (AFVC-ZZ_TEXT_1), computed and filterable through the SADL exit class
-//   zcl_zsm_rsh_msso.
+//   (AFVC-ZZ_TEXT_1), computed by the SADL exit class zcl_zsm_rsh_msso;
+//   the class rejects filters on it.
 //
 // Fields Added
 //   Text1 - virtual element, calculated by ABAP class zcl_zsm_rsh_msso
@@ -23,8 +24,8 @@
 //
 // Notes
 //   - Implements if_sadl_exit_calc_element_read (CALCULATE) and
-//     if_sadl_exit_filter_transform (MAP_ATOM); filter only applies when
-//     entity is C_RSHMAINTSCHEDSMLTDOP
+//     if_sadl_exit_filter_transform (MAP_ATOM); MAP_ATOM rejects every
+//     filter, because no persisted element of the view holds the text
 //   - Field is @ObjectModel.readOnly: true
 //   - The CDS element name and the structure component the exit class writes
 //     must be the SAME name. An earlier revision declared the element as
@@ -117,9 +118,13 @@ METHOD if_sadl_exit_calc_element_read~calculate.
 * | [!CX!] CX_SADL_EXIT
 * +--------------------------------------------------------------------------------------</SIGNATURE>
   METHOD if_sadl_exit_filter_transform~map_atom.
-    " Was C_RSHMAINTOPERATIONASSIGNMENT, which never matched this view.
-    IF iv_element = 'TEXT1' AND iv_entity = 'C_RSHMAINTSCHEDSMLTDOP'.
-        ro_condition = cl_sadl_cond_prov_factory_pub=>create_simple_cond_factory( )->element( 'TEXT1' )->equals( iv_value ).
-    ENDIF.
+    " An earlier revision compared iv_entity with C_RSHMAINTOPERATIONASSIGNMENT
+    " and later with this view, and mapped TEXT1 = value. SADL passes the
+    " entity the request reads, not the extension; on a mismatch the method
+    " returned nothing, which aborts the request. Mapping Text1 onto itself
+    " filters the database value of the virtual element, the constant '', so
+    " no row matched. The persisted source (AFVC-ZZ_TEXT_1) is not an element
+    " of the view, so every filter on Text1 is rejected.
+    RAISE EXCEPTION TYPE cx_sadl_exit_filter_not_supp.
   ENDMETHOD.
 ENDCLASS.
