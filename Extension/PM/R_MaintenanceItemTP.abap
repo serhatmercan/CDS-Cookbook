@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension   : R_MaintenanceItemTP
 //               (extend view ... with ZSM_XV_MaintenanceItemTP)
 // Module      : PM
@@ -15,6 +17,10 @@
 //
 // Common Use Cases
 //   - Maintenance Item app: expose custom attribute alongside standard fields
+//
+// VERSION-DEPENDENT: restricted-use VDM layer
+//   R_* views are restricted-use views. Verify the release and extensibility
+//   status of the target in your system before relying on it.
 // ============================================================================
 
 @AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MI_TP'
@@ -26,8 +32,3 @@ extend view R_MaintenanceItemTP with ZSM_XV_MaintenanceItemTP
 {
   I_MaintenanceItem.ZZVALUE
 }
-
-// Release note: R_* views are restricted-use RAP interface views. Verify the
-// release/extensibility status of the target in your system before relying on it.
-// Type: reference snippet / extension
-// Context: SAP standard reference
