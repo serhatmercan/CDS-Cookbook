@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (view entity, value help)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_VehicleVH  (root value help view)
 // Module      : MM (IS-OIL)
 // Business Object : Vehicle
