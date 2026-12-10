@@ -7,6 +7,7 @@
 //               (root view entity with input parameters)
 // Module      : SD
 // Business Object : Pricing Condition
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a parameterized CDS view ($parameters) that prorates
