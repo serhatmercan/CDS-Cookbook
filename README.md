@@ -88,7 +88,7 @@ Organised by **mechanism**, which is usually how you search:
 | `AMDP/` | `Function.abap` = table-function contracts, `Class.abap` = SQLScript implementations |
 | `Util/` | Reusable building blocks |
 | `User/` | User master reporting view (privacy boundary documented) |
-| `List.abap` | Loose ABAP SQL snippet |
+| `Util/List.abap` | Loose ABAP SQL snippet |
 
 Most complete artifacts and mixed examples carry a short Type: and Context: line; for Standard/, the folder README carries the default.
 
