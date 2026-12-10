@@ -7,6 +7,7 @@
 //               (extend view ... with ZSM_XV_MaintOrderConfirmation)
 // Module      : PM
 // Business Object : Maintenance Order Confirmation
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds work center and order master data fields to the Maintenance Order
