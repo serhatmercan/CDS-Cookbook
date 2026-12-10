@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (root view entity)
 // Context    : genericised enterprise pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_SalesOrderItem
 // Module     : SD (with standard IS-OIL objects: vehicle, driver, nomination, license)
 // Business Object : Sales Order (header + item, flattened)
