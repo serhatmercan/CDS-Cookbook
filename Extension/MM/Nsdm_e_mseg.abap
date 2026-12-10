@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension  : nsdm_e_mseg  (extend view ... with ZSM_XV_NsdmMatDocItem)
 // Module     : MM
 // Business Object : Material Document (Goods Movement)
@@ -28,7 +30,7 @@
 //   "matdoc." (as an earlier revision had) is not a wildcard and does not
 //   compile - CDS has no syntax for "add every field of a data source".
 //
-// Release note
+// VERSION-DEPENDENT: NSDM compatibility views
 //   NSDM_* compatibility views are release-dependent, and the set of fields
 //   available on matdoc differs between releases. Check both in your system
 //   before copying, and confirm the view is enabled for extension.
