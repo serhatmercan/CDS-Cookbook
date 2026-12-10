@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (root custom entity)
 // Context    : reusable pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A custom entity whose data a query
+//              provider class supplies.
 // CDS        : ZSM_CE_PurchaseOrder
 // Module     : MM
 // Business Object : Purchase Order (query-provider backed)
