@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension   : P_SOTFIELDCATALOG_SALES
 //               (extend view ... with ZSM_XV_SOTFieldCatalogSales)
 // Module      : SD
@@ -27,6 +29,11 @@
 // Common Use Cases
 //   - Manage Sales Orders (Fiori) field catalog: extra columns/filters for
 //     list report and ALP variants
+//
+// VERSION-DEPENDENT: private VDM layer
+//   P_* views belong to the private VDM layer. They are not released reuse
+//   APIs: SAP may change or remove them. Verify the release and
+//   extensibility status of the target in your system before relying on it.
 // ============================================================================
 
 // sqlViewAppendName has at most 16 characters; the previous name did not
