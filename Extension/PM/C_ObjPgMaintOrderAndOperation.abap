@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : extension + ABAP snippet (paired recipe, see the "---" separator)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. Classic extend view with a DDIC
+//              append; a view entity base uses extend view entity instead.
 // Extension   : C_ObjPgMaintOrderAndOperation
 //               (extend view ... with ZSM_XV_ObjPgMaintOrdOper)
 // Module      : PM
