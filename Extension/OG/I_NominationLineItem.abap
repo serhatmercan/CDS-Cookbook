@@ -7,6 +7,7 @@
 //              (extend view ... with ZSM_XV_NominationLineItem)
 // Module     : OG (Oil & Gas / TSW Nomination)
 // Business Object : Nomination Line Item
+// Activation : not activated (needs ZZ_* appends on SAP tables)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds custom append fields of the TSW nomination item table (OIJNOMI) to
