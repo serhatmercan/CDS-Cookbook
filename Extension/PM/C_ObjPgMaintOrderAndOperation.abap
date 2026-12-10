@@ -64,7 +64,8 @@ extend view C_ObjPgMaintOrderAndOperation with ZSM_XV_ObjPgMaintOrdOper
     @UI.lineItem: [ { importance: #HIGH, position: 200 } ]
     @UI.fieldGroup: [ { qualifier: 'HeaderInfo3', importance: #HIGH,
                         position: 200 } ]
-    @Search.defaultSearchElement: true
+    // No @Search.defaultSearchElement: a virtual element is a constant in the
+    // database, so a free-text search can never match it.
     cast('' as SSTRING) as ProcessStatus
 }
 
