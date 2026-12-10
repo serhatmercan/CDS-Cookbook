@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : genericised enterprise pattern
-// Extension   : C_TechObjFlatVH  (extend view ... with ZSM_I_EXT_TOF_VH)
+// Extension   : C_TechObjFlatVH  (extend view ... with ZSM_XV_TechObjFlatVH)
 // Module      : PM
 // Business Object : Technical Object (Value Help)
 // ----------------------------------------------------------------------------
@@ -25,11 +25,11 @@
 //     via custom ZSM_I_UserTechObjAssgmt authorization/assignment view
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_TOF_VH'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_TOF_VH'
 
 @EndUserText.label: 'C_TechObjFlatVH Extend View'
 
-extend view C_TechObjFlatVH with ZSM_I_EXT_TOF_VH
+extend view C_TechObjFlatVH with ZSM_XV_TechObjFlatVH
 
   association [0..*] to ZSM_I_UserTechObjAssgmt as I0001
     on  I0001.bname = $session.user
