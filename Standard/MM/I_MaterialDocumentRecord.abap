@@ -34,5 +34,6 @@ Common Use Cases :   - Reporting on selected goods movement types, excluding can
 Notes            :   - MATDOC-based; a movement type filter is essential given the table volume.
                      - Movement types are configuration and are intentionally not hard-coded.
 Related CDS      :   I_MaterialDocumentHeader, I_MaterialDocumentItem
-Release note     :   Nsdm_e_* are S/4HANA compatibility views. Verify their status and
-                     extensibility in your release.
+VERSION-DEPENDENT: Nsdm_e_ compatibility views
+                     Nsdm_e_* are S/4HANA compatibility views. Verify their
+                     status and extensibility in your release.
