@@ -1,7 +1,7 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension  : nsdm_e_mseg  (extend view ... with ZSM_I_EXT_NSDM_E_MSEG)
+// Extension  : nsdm_e_mseg  (extend view ... with ZSM_XV_NsdmMatDocItem)
 // Module     : MM
 // Business Object : Material Document (Goods Movement)
 // ----------------------------------------------------------------------------
@@ -37,11 +37,13 @@
 //   - Keeping MSEG-based custom reports working while exposing S/4 fields
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_NSDM_E_MSEG'
+// sqlViewAppendName has at most 16 characters; the previous name did not
+// activate.
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MSEGEXT'
 
 @EndUserText.label: 'NSDM_E_MSEG Extend View'
 
-extend view nsdm_e_mseg with ZSM_I_EXT_NSDM_E_MSEG
+extend view nsdm_e_mseg with ZSM_XV_NsdmMatDocItem
 
 {
   matdoc.budat     as zzbudat,
