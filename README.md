@@ -2,7 +2,7 @@
 
 A searchable SAP CDS and AMDP pattern library for experienced SAP developers — built for
 **lookup**, not for step-by-step learning. You arrive knowing what you need (a filtered path
-expression, a conditional aggregate, a table function with a recursive CTE, a plant-dependent
+expression, a conditional aggregate, a table function that walks a hierarchy, a plant-dependent
 value help), find the pattern, and adapt it.
 
 ```
@@ -33,14 +33,16 @@ Util/       reusable building blocks: joins, aggregation, parameters, value help
 ## Highlights
 
 - **AMDP / SQLScript table functions** — window functions (`RANK`, `ROW_NUMBER`), `STRING_AGG`,
-  CTEs, a **recursive CTE** for hierarchy traversal, `APPLY_FILTER` with an explicit trust
-  boundary, HANA date functions, and client-correct joins throughout.
+  CTEs, **hierarchy traversal with a bounded loop** (the SQLScript check rejected
+  `WITH RECURSIVE`), `APPLY_FILTER` with an explicit trust boundary, HANA date functions, and
+  client-correct joins throughout.
 - **Standard CDS usage references** across 12 modules (MM, SD, PM, QM, FI, PP, PS, EWM, MD, HR,
-  BASIS, plus IS-OIL/TSW).
+  BASIS, plus IS-OIL/TSW), including an anti-join via `IS NULL`.
 - **Custom view entities** — text-table associations, item/header fallback, conditional
-  aggregation, parameters, anti-joins via `IS NULL`.
+  aggregation, parameters.
 - **Extensions** — classic `extend view` appends across five modules, analytics query extensions,
-  **virtual elements with SADL exit classes** (read + filter).
+  **virtual elements with SADL exit classes**: the exits calculate the value and reject filters,
+  because a virtual element is a constant in the database.
 - **Value-help patterns** — `additionalBinding`, `localConstant`, `distinctValues`, fuzzy search,
   plus a DDIC-key → value-help **index**.
 - **Order → delivery → invoice chain** — three views that model a real document-flow projection.
@@ -113,7 +115,8 @@ Organised by **mechanism**, which is usually how you search:
 | `Util/` | Reusable building blocks |
 | `Util/List.abap` | Loose ABAP SQL snippet |
 
-Most complete artifacts and mixed examples carry a short Type: and Context: line; for Standard/, the folder README carries the default.
+Every recipe header carries `Type`, `Context`, `Lifecycle` and `Activation` lines; for
+`Standard/`, the folder README carries the default `Type`, `Context` and lifecycle.
 
 ## Find a Pattern
 
@@ -123,7 +126,7 @@ Most complete artifacts and mixed examples carry a short Type: and Context: line
   (`_SalesDocumentItem`); names recur across files.
 - **By business term** — `Delivery`, `Invoice`, `Nomination`, `Inspection`, `Maintenance`.
 - **By mechanism** — see the table above; or grep an annotation (`@Semantics.quantity`,
-  `virtualElementCalculatedBy`, `additionalBinding`, `STRING_AGG`, `WITH RECURSIVE`).
+  `virtualElementCalculatedBy`, `additionalBinding`, `STRING_AGG`, `APPLY_FILTER`).
 - **For a value help** — start at [`Standard/ValueHelp.txt`](Standard/ValueHelp.txt).
 
 Files use the `.abap` extension whatever they contain (CDS DDL, AMDP, ABAP, notes) so syntax
