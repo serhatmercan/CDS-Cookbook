@@ -15,6 +15,7 @@
 //   - Collapsing multiple date-range records per key down to the latest begin/end date
 // ============================================================================
 
+// No DCL role ships with this recipe; without one, #CHECK restricts nothing.
 @AccessControl.authorizationCheck: #CHECK
 
 @EndUserText.label: 'Maximum Begin / End Date in ZSM_T_VALIDITY'
