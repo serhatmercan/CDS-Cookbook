@@ -9,7 +9,7 @@ How to read this file
   Element  the element the value help is bound to
   Fields   what the value help returns
 
-  Rows marked are NOT SAP standard entities. They are
+  Rows marked [PROJECT-LOCAL] are NOT SAP standard entities. They are
   search-help-shaped custom artifacts recorded here because they were the ones
   in use; they will not exist in your system. Everything else is an SAP
   standard entity whose availability still depends on your release and
