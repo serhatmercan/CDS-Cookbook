@@ -6,6 +6,7 @@
 // View       : ZSM_I_UserMaster  (SAP user master data view)
 // Module     : BASIS
 // Business Object : SAP User
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Combines user master (USR02), logon/address link (USR21), person address
