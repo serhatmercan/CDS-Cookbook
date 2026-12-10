@@ -23,6 +23,11 @@
 //   NotificationReferenceTime, TechnicalObject, WorkCenterInternalID
 //   (all via I_MaintNotificationTechObj)
 //
+// Release note
+//   In SAP_BASIS 758 the base view names this element
+//   MaintObjectDowntimeDuration; MaintNotifDowntimeDuration did not
+//   activate there.
+//
 // Common Use Cases
 //   - Location/technical-object analytics: notification volume, downtime,
 //     completion status by location
