@@ -7,6 +7,8 @@
 //               (extend view ... with ZSM_XV_LocationAnalysisCube)
 // Module      : PM
 // Business Object : Location Analysis (Analytical Cube)
+// Activation : not activated (I_MaintNotificationTechObj has no
+//              MaintNotifDowntimeDuration element in the test system)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a broad set of Maintenance Notification attributes to the Location
