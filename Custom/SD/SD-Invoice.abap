@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (root view entity)
 // Context    : genericised enterprise pattern
+// Lifecycle  : CURRENT / RECOMMENDED. A view entity, the default for new
+//              CDS views.
 // CDS        : ZSM_I_BillingDocumentItem
 // Module     : SD (with standard IS-OIL license objects)
 // Business Object : Billing Document (header + item, flattened)
