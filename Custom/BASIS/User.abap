@@ -1,6 +1,8 @@
 // ============================================================================
 // Type       : complete CDS (classic define view)
 // Context    : reusable pattern
+// Lifecycle  : CLASSIC BUT STILL RELEVANT. A classic define view; new views
+//              use define view entity.
 // View       : ZSM_I_UserMaster  (SAP user master data view)
 // Module     : BASIS
 // Business Object : SAP User
