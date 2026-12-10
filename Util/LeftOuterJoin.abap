@@ -1,5 +1,5 @@
 // ============================================================================
-// View        : ZSM_I_VEHICLE_ENRICHED  (root view entity with multiple LEFT OUTER JOINs)
+// View        : ZSM_I_VehicleEnriched  (root view entity with multiple LEFT OUTER JOINs)
 // Module      : SD
 // Business Object : Vehicle
 // ----------------------------------------------------------------------------
@@ -15,7 +15,7 @@
 
 @EndUserText.label: 'Vehicle Information'
 
-define root view entity ZSM_I_VEHICLE_ENRICHED
+define root view entity ZSM_I_VehicleEnriched
   as select from    oigv
 
     left outer join oigvt
