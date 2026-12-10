@@ -12,6 +12,7 @@ Fields      :   key MTLO.TaskListType,
                     'MIN' as OpWorkQuantityUnitMIN,
                     
                     @Semantics.quantity.unitOfMeasure: 'OpWorkQuantityUnitMIN'
+                    // No ELSE: other units give null and drop out of the sum.
                     sum( case when MTLO.OpWorkQuantityUnit = 'MIN' then MTLO.OpPlannedWorkQuantity
                               when MTLO.OpWorkQuantityUnit = 'H'   then MTLO.OpPlannedWorkQuantity * 60 end ) as OpPlannedWorkQuan
 
