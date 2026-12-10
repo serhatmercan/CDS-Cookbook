@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : R_MaintenanceItemTP  (extend view ... with ZSM_I_EXT_MI_TP)
+// Extension   : R_MaintenanceItemTP
+//               (extend view ... with ZSM_XV_MaintenanceItemTP)
 // Module      : PM
 // Business Object : Maintenance Item (Transactional Projection)
 // ----------------------------------------------------------------------------
@@ -16,11 +17,11 @@
 //   - Maintenance Item app: expose custom attribute alongside standard fields
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_MI_TP'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_MI_TP'
 
 @EndUserText.label: 'R_MaintenanceItemTP Extend View'
 
-extend view R_MaintenanceItemTP with ZSM_I_EXT_MI_TP
+extend view R_MaintenanceItemTP with ZSM_XV_MaintenanceItemTP
 
 {
   I_MaintenanceItem.ZZVALUE
