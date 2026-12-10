@@ -1,17 +1,18 @@
 // ============================================================================
 // Type       : extension + ABAP snippet (paired recipe, see the "---" separator)
 // Context    : reusable pattern
-// Extension   : C_ObjPgMaintOrderAndOperation  (extend view ... with ZSM_I_EXT_OPMOO)
+// Extension   : C_ObjPgMaintOrderAndOperation
+//               (extend view ... with ZSM_XV_ObjPgMaintOrdOper)
 // Module      : PM
 // Business Object : Maintenance Order Operation (Object Page)
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a virtual, read-calculated ProcessStatus field showing the system
 //   status text (via STATUS_TEXT_EDIT) of each order operation, computed and
-//   filterable through the SADL exit class ZSM_CL_MOO.
+//   filterable through the SADL exit class zcl_zsm_moo.
 //
 // Fields Added
-//   ProcessStatus - virtual element, calculated by ABAP class ZSM_CL_MOO
+//   ProcessStatus - virtual element, calculated by ABAP class zcl_zsm_moo
 //                   (reads POPORDOP for the operation's internal object number,
 //                    then calls STATUS_TEXT_EDIT to render the status line)
 //
@@ -43,15 +44,15 @@
 //   if it does not, compose it before the call.
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_OPMOO'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_OPMOO'
 @EndUserText.label: 'C_ObjPgMaintOrderAndOperation Extend View'
 
-extend view C_ObjPgMaintOrderAndOperation with ZSM_I_EXT_OPMOO
+extend view C_ObjPgMaintOrderAndOperation with ZSM_XV_ObjPgMaintOrdOper
 {   
     @ObjectModel: {
-        filter.transformedBy: 'ABAP:ZSM_CL_MOO',
+        filter.transformedBy: 'ABAP:ZCL_ZSM_MOO',
         virtualElement: true,
-        virtualElementCalculatedBy: 'ABAP:ZSM_CL_MOO'
+        virtualElementCalculatedBy: 'ABAP:ZCL_ZSM_MOO'
        
     }
     @UI.lineItem: {
@@ -69,7 +70,7 @@ extend view C_ObjPgMaintOrderAndOperation with ZSM_I_EXT_OPMOO
 
 ---
 
-CLASS ZSM_CL_MOO DEFINITION
+CLASS zcl_zsm_moo DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC.
@@ -84,10 +85,10 @@ PROTECTED SECTION.
 PRIVATE SECTION.
 ENDCLASS.
 
-CLASS ZSM_CL_MOO IMPLEMENTATION.
+CLASS zcl_zsm_moo IMPLEMENTATION.
 
 * <SIGNATURE>---------------------------------------------------------------------------------------+
-* | Instance Public Method ZSM_CL_MOO->IF_SADL_EXIT_CALC_ELEMENT_READ~CALCULATE
+* | Instance Public Method zcl_zsm_moo->IF_SADL_EXIT_CALC_ELEMENT_READ~CALCULATE
 * +-------------------------------------------------------------------------------------------------+
 * | [--->] IT_ORIGINAL_DATA               TYPE        STANDARD TABLE
 * | [--->] IT_REQUESTED_CALC_ELEMENTS     TYPE        TT_ELEMENTS
@@ -144,7 +145,7 @@ CLASS ZSM_CL_MOO IMPLEMENTATION.
   ENDMETHOD.
 
 * <SIGNATURE>---------------------------------------------------------------------------------------+
-* | Instance Public Method ZSM_CL_MOO->IF_SADL_EXIT_FILTER_TRANSFORM~MAP_ATOM
+* | Instance Public Method zcl_zsm_moo->IF_SADL_EXIT_FILTER_TRANSFORM~MAP_ATOM
 * +-------------------------------------------------------------------------------------------------+
 * | [--->] IV_ENTITY                      TYPE        STRING
 * | [--->] IV_ELEMENT                     TYPE        SADL_ENTITY_ELEMENT
