@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_SpecialStockVH  (root value help view)
 // Module      : MM
 // Business Object : Special Stock Indicator
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help listing distinct special stock indicators (T148) with their
