@@ -6,6 +6,7 @@
 // Extension  : I_InspectionLot  (extend view ... with ZSM_XV_InspectionLot)
 // Module     : QM
 // Business Object : Inspection Lot
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Adds the active user status and its short text to the Inspection Lot
