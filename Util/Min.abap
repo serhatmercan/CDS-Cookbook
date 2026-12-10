@@ -34,6 +34,7 @@ define root view entity ZSM_I_MinLicenseDate
 {
   key vbrp.vbeln                                                as vbeln_vf,
 
+      // No ELSE: other licence types yield null, which MIN skips.
       min(case when oihl.lictp = $parameters.p_license_type then vbrp.oidatto1 end) as earliest_valid_to_date
 }
 
