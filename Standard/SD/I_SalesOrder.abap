@@ -72,4 +72,5 @@ Common Use Cases :   - Sales order item reporting enriched with texts and sold-t
 
 Related CDS      :   I_SalesDocument, I_DeliveryDocument
 
-Notes            :   - Where-clause hardcodes SalesOrganization SO01/SO02/SO03 and ShippingType S1/S2 - scoped to specific org units; note missing "and" before the ShippingType condition in Where (as written)
+Notes            :   - Organisational and shipping-type scope is left to you
+                     (see Where).
