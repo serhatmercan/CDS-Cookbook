@@ -1,6 +1,8 @@
 # CLAUDE.md — CDS-Cookbook
 
-Coding rules: CDSGuide's docs/CDS-Development-Rules.md (planned; until it exists, follow the existing recipes).
+Coding rules: CDSGuide's docs/CDS-Development-Rules.md
+(https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md);
+cite rules by number.
 ABAP code follows ABAPGuide's docs/ABAP-Development-Rules.md
 (https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md);
 cite rules by number.
