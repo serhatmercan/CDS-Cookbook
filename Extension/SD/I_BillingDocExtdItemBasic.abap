@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : I_BillingDocExtdItemBasic  (extend view ... with ZSM_I_EXT_BDEIB)
+// Extension   : I_BillingDocExtdItemBasic
+//               (extend view ... with ZSM_XV_BillingDocExtdItemBasic)
 // Module      : SD
 // Business Object : Billing Document Item (Extended Basic)
 // ----------------------------------------------------------------------------
@@ -23,11 +24,11 @@
 //   - Billing document item list/reporting: shipping/valuation context per item
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_BDEIB'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_BDEIB'
 
 @EndUserText.label: 'I_BillingDocExtdItemBasic Extend View'
 
-extend view I_BillingDocExtdItemBasic with ZSM_I_EXT_BDEIB
+extend view I_BillingDocExtdItemBasic with ZSM_XV_BillingDocExtdItemBasic
 
 {
   _SalesDocument.RequestedDeliveryDate,
