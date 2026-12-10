@@ -70,7 +70,8 @@ CLASS zcl_zsm_amdp DEFINITION
 
     " STRING_AGG: collapse the quantity + unit text of every document line into
     " one comma-separated string per accounting document.
-    " Ledger '0L' is the standard leading ledger, not customer configuration.
+    " Ledger '0L' is an SAP standard value, the leading ledger; it is not
+    " customer configuration.
     CLASS-METHODS get_quantity_list    FOR TABLE FUNCTION zsm_tf_quantitylist.
 
     " RANK() window function: newest change document entry per table key.
@@ -173,7 +174,7 @@ CLASS zcl_zsm_amdp IMPLEMENTATION.
                           AND  t2.msehi = t1.runit
                           AND  t2.spras = :p_langu
                         WHERE t1.rclnt  = :p_client
-                          AND t1.rldnr  = '0L'  -- configuration: ledger
+                          AND t1.rldnr  = '0L'
                           AND t1.rbukrs = :p_bukrs
                           AND t1.gjahr  = :p_gjahr;
 
