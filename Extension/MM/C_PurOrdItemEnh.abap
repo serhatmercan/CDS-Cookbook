@@ -25,7 +25,7 @@
 //   I_PurchaseOrderItem, I_SupplierQuotation, C_TimeVarianceQuery
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_CPOITM'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_CPOITM'
 
 @EndUserText.label: 'C_PurOrdItemEnh Extend View'
 
