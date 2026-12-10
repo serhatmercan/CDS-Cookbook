@@ -1,7 +1,8 @@
 // ============================================================================
 // Type       : extension (classic extend view + append)
 // Context    : reusable pattern
-// Extension   : I_LocationAnalysisCube  (extend view ... with ZSM_I_EXT_LAC)
+// Extension   : I_LocationAnalysisCube
+//               (extend view ... with ZSM_XV_LocationAnalysisCube)
 // Module      : PM
 // Business Object : Location Analysis (Analytical Cube)
 // ----------------------------------------------------------------------------
@@ -23,11 +24,11 @@
 //     completion status by location
 // ============================================================================
 
-@AbapCatalog.sqlViewAppendName: 'ZSM_V_EXT_LAC'
+@AbapCatalog.sqlViewAppendName: 'ZSM_SQ_LAC'
 
 @EndUserText.label: 'I_LocationAnalysisCube Extend View'
 
-extend view I_LocationAnalysisCube with ZSM_I_EXT_LAC
+extend view I_LocationAnalysisCube with ZSM_XV_LocationAnalysisCube
 
 {
   I_MaintNotificationTechObj.IsCompleted,
