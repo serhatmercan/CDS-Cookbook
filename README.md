@@ -185,6 +185,32 @@ Reasons for the 12:
 Not counted: the `Standard/` notes, which are not activatable DDL, the templates, and the two
 snippets `Custom/ValueHelp/ValueHelp-Consumption.abap` and `Util/List.abap`.
 
+### Labels and markings
+
+Every recipe header names one of five lifecycle labels, shared with ABAPGuide and CDSGuide:
+
+- `CURRENT / RECOMMENDED` — the way to build it today.
+- `CLASSIC BUT STILL RELEVANT` — classic syntax still found in on-premise systems; every classic
+  `define view` and `extend view` recipe carries it.
+- `LEGACY / HISTORICAL REFERENCE` — kept to read old code, not for new work.
+- `ABAP CLOUD / MODERN CONTEXT` — belongs to the ABAP Cloud development model.
+- `VERSION-DEPENDENT` — depends on the release; a `VERSION-DEPENDENT: <feature>` header section
+  says what to check. `P_` and `R_` artifacts always carry one.
+
+Values that belong to one installation are marked:
+
+- Organisational and Customizing values are parameters marked `// configuration`; put your own
+  values there.
+- SAP domain-value literals stay literals and are named as SAP standard values in a comment.
+- Custom append fields on SAP tables appear under neutral `ZZ_*` names.
+
+Object names follow
+[ABAPGuide Rule 2.6](https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md#26-name-development-objects-by-the-object-naming-table),
+with `zsm` as the placeholder for your namespace: `ZSM_I_` views, `ZSM_CE_` custom entities,
+`ZSM_XV_` view extensions, `ZSM_TF_` table functions and `ZSM_SQ_` SQL views of a classic
+`define view` (at most 16 characters), upper case in CDS; ABAP-side names in lower case, such as
+`zcl_zsm_` classes.
+
 ## Adaptation & Security Notes
 
 - These are **patterns, not drop-in solutions**. Adapt names, scope and types to your model.
