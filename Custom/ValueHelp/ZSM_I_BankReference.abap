@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_BankReference  (value help view)
 // Module      : FI
 // Business Object : Currency
+// Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Value help listing currency codes with their long/short texts (TCURC/TCURT),
