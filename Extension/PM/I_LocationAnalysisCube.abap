@@ -23,7 +23,7 @@
 //   NotificationReferenceTime, TechnicalObject, WorkCenterInternalID
 //   (all via I_MaintNotificationTechObj)
 //
-// Release note
+// VERSION-DEPENDENT: element name of the downtime duration
 //   In SAP_BASIS 758 the base view names this element
 //   MaintObjectDowntimeDuration; MaintNotifDowntimeDuration did not
 //   activate there.
