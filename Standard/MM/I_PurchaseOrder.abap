@@ -18,3 +18,9 @@ Business Object  :   Purchase Order Header
 Associations Used:   _POI -> I_PurchaseOrderItem on PurchaseOrder
 Common Use Cases :   - PO header attribute lookup (e.g. PurchasingGroup) for item-level reporting
 Related CDS      :   I_PurchaseOrderItem, R_PurchasingDocumentItem
+Lifecycle        :   VERSION-DEPENDENT. Uses R_PurchasingDocumentItem, a
+                     restricted-use view.
+VERSION-DEPENDENT: restricted-use VDM layer
+                     R_* views are restricted-use views. Verify the release
+                     and extensibility status of R_PurchasingDocumentItem in
+                     your system before relying on it.
