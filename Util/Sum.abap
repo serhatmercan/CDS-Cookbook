@@ -46,8 +46,10 @@ define root view entity ZSM_I_SumPricingElement
           when (    _PricingElement.ConditionInactiveReason  is initial
                 and _PricingElement.ConditionIsForStatistics is initial)
            // $parameters prefix was missing; ".p_net_cond_1" did not parse.
-           and _PricingElement.ConditionType in ( $parameters.p_net_cond_1,
-                                                  $parameters.p_net_cond_2 )
+           // IN ( $parameters.a, $parameters.b ) does not parse here either
+           // ("Unexpected word in"), so the two types are compared with OR.
+           and (    _PricingElement.ConditionType = $parameters.p_net_cond_1
+                 or _PricingElement.ConditionType = $parameters.p_net_cond_2 )
           then
             case
               when ReturnItemProcessingType = 'X' then _PricingElement.ConditionAmount * -1
