@@ -54,6 +54,11 @@ order, syntax explained, a learning and engineering reference you read front to 
 you already know what you are doing. Same subject, opposite reading mode — and the AMDP,
 virtual-element and query-provider material here has no counterpart in the guide.
 
+Recipes follow CDSGuide's
+[CDS development rules](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md)
+and, for ABAP and AMDP code, ABAPGuide's
+[ABAP development rules](https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md).
+
 ## Pattern Categories
 
 Organised by **mechanism**, which is usually how you search:
