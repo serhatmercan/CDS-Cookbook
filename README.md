@@ -199,8 +199,9 @@ Every recipe header names one of five lifecycle labels, shared with ABAPGuide an
 
 Values that belong to one installation are marked:
 
-- Organisational and Customizing values are parameters marked `// configuration`; put your own
-  values there.
+- Organisational and Customizing values stay in place as literals, marked `// configuration`
+  (`-- configuration` in SQLScript); replace them with your own. A parameter is used only where
+  the recipe already has one.
 - SAP domain-value literals stay literals and are named as SAP standard values in a comment.
 - Custom append fields on SAP tables appear under neutral `ZZ_*` names.
 
@@ -244,7 +245,7 @@ Small, focused, reversible changes; [CLAUDE.md](CLAUDE.md) holds the full conven
 7. Record only what really happened in the `Activation` line: `Standard ABAP (SAP_BASIS <rel>),
    <date>`, the stand-ins used, or `not activated (<reason>)`. No system names.
 8. No copied SAP source or documentation: `Standard/` holds notes on how an artifact was
-   consumed, and organisational values become `// configuration` parameters.
+   consumed, and organisational values stay as literals marked `// configuration`.
 9. Reference snippets are welcome and don't need to be activatable — label them
    `reference snippet`.
 
