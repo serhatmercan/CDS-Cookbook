@@ -1,5 +1,6 @@
 // ============================================================================
-// View        : ZSM_I_VehicleEnriched  (root view entity with multiple LEFT OUTER JOINs)
+// View        : ZSM_I_VehicleEnriched
+//               (root view entity with multiple LEFT OUTER JOINs)
 // Module      : SD
 // Business Object : Vehicle
 // ----------------------------------------------------------------------------

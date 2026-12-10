@@ -1,5 +1,6 @@
 // ============================================================================
-// View        : ZSM_I_MinLicenseDate  (root view entity with MIN + CASE aggregation)
+// View        : ZSM_I_MinLicenseDate
+//               (root view entity with MIN + CASE aggregation)
 // Module      : SD
 // Business Object : Billing Item
 // ----------------------------------------------------------------------------

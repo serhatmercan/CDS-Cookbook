@@ -1,5 +1,6 @@
 // ============================================================================
-// View        : ZSM_I_AvgConditionPrice  (root view entity with input parameters)
+// View        : ZSM_I_AvgConditionPrice
+//               (root view entity with input parameters)
 // Module      : SD
 // Business Object : Pricing Condition
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 // ============================================================================
-// View        : ZSM_I_SumPricingElement  (root view entity, conditional SUM aggregation)
+// View        : ZSM_I_SumPricingElement
+//               (root view entity, conditional SUM aggregation)
 // Module      : SD
 // Business Object : Billing Document
 // ----------------------------------------------------------------------------
