@@ -6,6 +6,7 @@
 // View        : ZSM_I_VehicleSearchVH  (root view entity used as value help / search)
 // Module      : SD
 // Business Object : Vehicle
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a searchable value-help view using @Search annotations
