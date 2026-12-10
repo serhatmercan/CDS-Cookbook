@@ -30,9 +30,11 @@
 //
 // VERSION-DEPENDENT: client-handling annotations
 //   Check which client-handling annotations your target release supports
-//   for table functions before copying. The annotation @ClientDependent is
-//   NOT the client annotation for table functions and is deliberately not
-//   used here.
+//   for table functions before copying. In the test system a table function
+//   accepted @ClientHandling.algorithm with the values #SESSION_VARIABLE and
+//   #NONE only, and still required the client parameter annotated
+//   @Environment.systemField: #CLIENT. The older annotation @ClientDependent
+//   also activated; this file uses @ClientHandling.type instead.
 //
 // Related
 //   AMDP/Class.abap
