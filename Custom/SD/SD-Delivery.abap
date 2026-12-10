@@ -6,6 +6,7 @@
 // CDS        : ZSM_I_DeliveryItem
 // Module     : SD / LE (with standard IS-OIL license objects)
 // Business Object : Outbound Delivery (header + item, flattened)
+// Activation : not activated (needs ZZ_* appends on SAP tables)
 // ----------------------------------------------------------------------------
 // Description
 //   Delivery header + item (LIKP/LIPS) flattened into one row and associated
