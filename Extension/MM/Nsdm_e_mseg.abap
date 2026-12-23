@@ -7,6 +7,7 @@
 // Module     : MM
 // Business Object : Material Document (Goods Movement)
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rules 2.5, 9.2; 03-Data-Modeling/Extend.md
 // ----------------------------------------------------------------------------
 // Description
 //   Adds MATDOC fields to the MSEG compatibility view, so reports that still

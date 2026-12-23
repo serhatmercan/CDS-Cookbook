@@ -8,6 +8,7 @@
 // Module     : PM
 // Business Object : Maintenance Order
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rule 9.4; 03-Data-Modeling/Extend.md
 // ----------------------------------------------------------------------------
 // Description
 //   Adds order master attributes to the Maintenance Order interface view by

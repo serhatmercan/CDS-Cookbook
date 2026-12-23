@@ -9,6 +9,7 @@
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 //              with stand-ins for objects not in this repository:
 //              ZSM_I_UserTechObjAssgmt, ZSM_I_SuperiorTechObject
+// CDSGuide   : CDS Rule 4.5; 03-Data-Modeling/Path-Expression.md
 // ----------------------------------------------------------------------------
 // Description
 //   Restricts/enriches the flat Technical Object value help by resolving the

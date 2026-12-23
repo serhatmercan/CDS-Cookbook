@@ -8,6 +8,7 @@
 // Module      : PM
 // Business Object : Maintenance Order Operation (Object Page)
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rule 11.5; 10-Examples/Class.md
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a virtual, read-calculated ProcessStatus field showing the system

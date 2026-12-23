@@ -9,6 +9,7 @@
 // Module      : PM
 // Business Object : Maintenance Scheduling - Simulated Operation
 // Activation : not activated (needs ZZ_* appends on SAP tables)
+// CDSGuide   : CDS Rules 2.5, 11.5; 10-Examples/Class.md
 // ----------------------------------------------------------------------------
 // Description
 //   Adds a virtual, read-only TextI field carrying a custom operation text

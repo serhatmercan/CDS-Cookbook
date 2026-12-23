@@ -7,6 +7,7 @@
 // Module     : QM
 // Business Object : Inspection Lot
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rules 4.5, 4.9; 03-Data-Modeling/Path-Expression.md
 // ----------------------------------------------------------------------------
 // Description
 //   Adds the active user status and its short text to the Inspection Lot
