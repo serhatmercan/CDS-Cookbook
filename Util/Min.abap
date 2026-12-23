@@ -9,7 +9,7 @@
 // Business Object : Billing Item
 // Activation  : not activated (the test system lacks the IS-OIL billing fields
 //               on VBRP)
-// CDSGuide    : CDS Rule 7.1; 07-Query-and-Reporting/Query.md
+// CDSGuide    : CDS Rules 5.3, 7.1; 07-Query-and-Reporting/Query.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a conditional MIN aggregation (MIN of a value only
@@ -41,8 +41,8 @@ define root view entity ZSM_I_MinLicenseDate
 {
   key vbrp.vbeln                                                as vbeln_vf,
 
-      // No ELSE: other licence types yield null, which MIN skips.
-      min(case when oihl.lictp = $parameters.p_license_type then vbrp.oidatto1 end) as earliest_valid_to_date
+      // else null: MIN skips null, so other licence types do not count.
+      min(case when oihl.lictp = $parameters.p_license_type then vbrp.oidatto1 else null end) as earliest_valid_to_date
 }
 
 // The billing item table does not carry a release-independent "draft"

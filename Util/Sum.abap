@@ -7,8 +7,8 @@
 //               (root view entity, conditional SUM aggregation)
 // Module      : SD
 // Business Object : Billing Document
-// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
-// CDSGuide    : CDS Rule 7.1; 07-Query-and-Reporting/Query.md
+// Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-23
+// CDSGuide    : CDS Rules 5.3, 7.1; 07-Query-and-Reporting/Query.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for conditional SUM aggregation over pricing elements
@@ -42,7 +42,7 @@ define root view entity ZSM_I_SumPricingElement
       min(BillingDocumentItem)                       as posnr_vf,
 
       @Semantics.amount.currencyCode: 'WAERK'
-      // No ELSE: a row that matches no branch yields null, which SUM skips.
+      // else null: SUM skips null, so a row outside the branches adds nothing.
       sum(
         case
           when (    _PricingElement.ConditionInactiveReason  is initial
@@ -57,10 +57,11 @@ define root view entity ZSM_I_SumPricingElement
               when ReturnItemProcessingType = 'X' then _PricingElement.ConditionAmount * -1
               else _PricingElement.ConditionAmount
             end
+          else null
           end)                 as net_value,
 
       @Semantics.amount.currencyCode: 'WAERK'
-      // No ELSE: a row that matches no branch yields null, which SUM skips.
+      // else null: SUM skips null, so a row outside the branches adds nothing.
       sum(
           case
             when _PricingElement.ConditionInactiveReason  is initial
@@ -73,6 +74,7 @@ define root view entity ZSM_I_SumPricingElement
                 when ReturnItemProcessingType = 'X' then _PricingElement.ConditionAmount * -1
                 else _PricingElement.ConditionAmount
               end
+            else null
             end
           )                    as tax_amount
 }
