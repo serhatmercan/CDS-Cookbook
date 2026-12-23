@@ -46,4 +46,5 @@ Read the header of a recipe before you use it.
 - `// configuration` (`-- configuration` in SQLScript): the literal is an organisational or Customizing value of one installation. Replace it with a value of the target system; never copy it as it is.
 - `Activation`: says where the recipe was activated, which stand-ins it needed, or why it was not activated. A recipe that was not activated needs the named objects or fields first.
 - `ZZ_*` fields are placeholders for append fields on SAP tables; the target system needs its own appends.
+- `CDSGuide`: names the CDS rule and the CDSGuide chapter that explain the trap the recipe avoids. Read them before you change the recipe.
 - No DCL roles ship with the recipes. `#CHECK` restricts nothing until a DCL role exists.
