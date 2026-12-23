@@ -19,10 +19,11 @@ Fields      :   key POHB.PurchaseOrder,
                     POHB.Currency,
 
                     @Semantics.amount.currencyCode: 'Currency'
-                    // No ELSE: other codes give null, which SUM skips.
+                    // else null: SUM skips null, so other codes add nothing.
                     cast( sum( case 
                                     when POHB.DebitCreditCode = 'H' then POHB.PurchaseOrderAmount * (-1)
                                     when POHB.DebitCreditCode = 'S' then POHB.PurchaseOrderAmount
+                                    else null
                                 end ) as abap.curr(13,2) )                                                  as PurchaseOrderAmount
 
 Where            :
@@ -38,4 +39,4 @@ Module           :   MM
 Business Object  :   Purchase Order History (GR/IR)
 Common Use Cases :   - Aggregating goods receipt / invoice receipt amounts per PO item, netting debit/credit sign
 Related CDS      :   I_PurchaseOrderItem, I_PurchaseOrderHistoryAPI01
-CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md
+CDSGuide         :   CDS Rules 5.3, 7.1; 07-Query-and-Reporting/Query.md

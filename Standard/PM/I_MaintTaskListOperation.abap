@@ -12,9 +12,10 @@ Fields      :   key MTLO.TaskListType,
                     'MIN' as OpWorkQuantityUnitMIN,
                     
                     @Semantics.quantity.unitOfMeasure: 'OpWorkQuantityUnitMIN'
-                    // No ELSE: other units give null and drop out of the sum.
+                    // else null: SUM skips null, so other units add nothing.
                     sum( case when MTLO.OpWorkQuantityUnit = 'MIN' then MTLO.OpPlannedWorkQuantity
-                              when MTLO.OpWorkQuantityUnit = 'H'   then MTLO.OpPlannedWorkQuantity * 60 end ) as OpPlannedWorkQuan
+                              when MTLO.OpWorkQuantityUnit = 'H'   then MTLO.OpPlannedWorkQuantity * 60
+                              else null end ) as OpPlannedWorkQuan
 
 Where       :   // Operation control profile scope is configuration:
                 //   MTLO.OperationControlProfile <> '...'
@@ -29,4 +30,4 @@ Module           :   PM
 Business Object  :   Maintenance Task List Operation
 Common Use Cases :   - Task list / routing operation planned work analysis, work unit normalization to minutes
 Related CDS      :   I_MaintenanceTaskList, I_MaintOrderOperation_DEX
-CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md
+CDSGuide         :   CDS Rules 5.3, 7.1; 07-Query-and-Reporting/Query.md

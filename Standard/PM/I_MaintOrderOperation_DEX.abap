@@ -6,9 +6,10 @@ Using       :   as select from I_MaintOrderOperation_DEX as MOODEX // or MOODEX.
 Fields      :   key MOODEX.MaintOrderRoutingNumber,
                 key MOODEX.MaintenanceOrderRoutingNode,
                 
-                // No ELSE: other units give null and drop out of the sum.
+                // else null: SUM skips null, so other units add nothing.
                 sum( case when MOODEX.OperationPlannedWorkUnit = 'MIN' then MOODEX.OperationPlannedWork
-                          when MOODEX.OperationPlannedWorkUnit = 'H'   then MOODEX.OperationPlannedWork * 60 end ) as OperationPlannedWork_MIN
+                          when MOODEX.OperationPlannedWorkUnit = 'H'   then MOODEX.OperationPlannedWork * 60
+                          else null end ) as OperationPlannedWork_MIN
 
 Where       :   // Operation control key scope is configuration:
                 //   MOODEX.OperationControlKey <> '...'
@@ -20,4 +21,4 @@ Module           :   PM
 Business Object  :   Maintenance Order Operation
 Common Use Cases :   - Maintenance order operation / planned work reporting, work unit normalization to minutes
 Related CDS      :   I_MaintenanceOrderDEX, I_MaintTaskListOperation
-CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md
+CDSGuide         :   CDS Rules 5.3, 7.1; 07-Query-and-Reporting/Query.md
