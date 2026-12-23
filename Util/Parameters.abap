@@ -8,6 +8,7 @@
 // Module      : SD
 // Business Object : Pricing Condition
 // Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide    : CDS Rule 6.1; 05-Filtering-and-Parameters/Parameters.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a parameterized CDS view ($parameters) that prorates

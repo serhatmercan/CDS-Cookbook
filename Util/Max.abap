@@ -9,6 +9,7 @@
 // Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 //               with stand-ins for objects not in this repository:
 //               ZSM_T_VALIDITY
+// CDSGuide    : CDS Rule 7.1; 07-Query-and-Reporting/Query.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for grouping by a key field and returning the MAX of

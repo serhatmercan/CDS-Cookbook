@@ -7,6 +7,7 @@
 // Module      : SD
 // Business Object : Sales Order
 // Activation  : not activated (needs ZZ_* appends on SAP tables)
+// CDSGuide    : CDS Rule 11.5; 10-Examples/Class.md
 // ----------------------------------------------------------------------------
 // Description
 //   Joins sales order to delivery and exposes several virtual elements whose

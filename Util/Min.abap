@@ -9,6 +9,7 @@
 // Business Object : Billing Item
 // Activation  : not activated (the test system lacks the IS-OIL billing fields
 //               on VBRP)
+// CDSGuide    : CDS Rule 7.1; 07-Query-and-Reporting/Query.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a conditional MIN aggregation (MIN of a value only

@@ -8,6 +8,7 @@
 // Module      : SD
 // Business Object : Billing Document
 // Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide    : CDS Rule 7.1; 07-Query-and-Reporting/Query.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for conditional SUM aggregation over pricing elements
