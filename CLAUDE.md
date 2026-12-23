@@ -34,6 +34,9 @@ cite rules by number.
   (`Fields Added`, `Related CDS`, ...), closing `====`; wrap at 79 columns.
 - `Standard/` notes use the key-column format of `Standard/Template.abap`;
   `Type`/`Context` default to `Standard/README.md`.
+- Optional `CDSGuide` line after `Activation` (in `Standard/` notes after
+  `Related CDS`): the CDS rule(s) and one CDSGuide chapter, when the recipe
+  avoids a trap the guide explains or is a worked case of a rule.
 - Several objects in one file: separate with a `---` line, say "anthology"
   or "paired recipe" in `Type`, repeat annotations per block.
 - New patterns get a row in the root README "Pattern Categories" table;
@@ -88,6 +91,8 @@ cite rules by number.
 - Recipes reference other files by repo-root path as plain text
   (`AMDP/Class.abap`) under `Related CDS` or `Related`. Markdown uses
   relative links only (`[Standard/README.md](Standard/README.md)`).
+- A `CDSGuide` header line gives the chapter as a path relative to
+  CDSGuide's root, without a URL.
 - For version questions link the ABAP Keyword Documentation:
   https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm
 - External links are limited to official SAP documentation (help.sap.com,
