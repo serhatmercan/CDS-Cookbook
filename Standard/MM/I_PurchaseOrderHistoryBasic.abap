@@ -38,3 +38,4 @@ Module           :   MM
 Business Object  :   Purchase Order History (GR/IR)
 Common Use Cases :   - Aggregating goods receipt / invoice receipt amounts per PO item, netting debit/credit sign
 Related CDS      :   I_PurchaseOrderItem, I_PurchaseOrderHistoryAPI01
+CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md

@@ -29,3 +29,4 @@ Module           :   PM
 Business Object  :   Maintenance Task List Operation
 Common Use Cases :   - Task list / routing operation planned work analysis, work unit normalization to minutes
 Related CDS      :   I_MaintenanceTaskList, I_MaintOrderOperation_DEX
+CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md

@@ -20,3 +20,4 @@ Module           :   PM
 Business Object  :   Maintenance Order Operation
 Common Use Cases :   - Maintenance order operation / planned work reporting, work unit normalization to minutes
 Related CDS      :   I_MaintenanceOrderDEX, I_MaintTaskListOperation
+CDSGuide         :   CDS Rule 7.1; 07-Query-and-Reporting/Query.md

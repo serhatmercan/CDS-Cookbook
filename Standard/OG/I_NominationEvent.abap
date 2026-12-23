@@ -26,6 +26,7 @@ Group By    :   _NE.NominationDoc,
 Module           :   OG (Oil & Gas - TSW / Nomination Management)
 Business Object  :   Nomination Event
 Common Use Cases :   - Retrieve nomination event dates (e.g. COD/ETA/NOR) per nomination line item
+CDSGuide         :   CDS Rules 7.1, 7.3; 07-Query-and-Reporting/Query.md
 Notes            :   - Filtered to event types COD (Change of Destination), ETA, NOR only
                      - A to-many association is filtered to the relevant event types; the
                      max() aggregation picks the latest event number per event type.

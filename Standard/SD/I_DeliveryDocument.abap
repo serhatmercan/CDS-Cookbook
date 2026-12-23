@@ -47,6 +47,7 @@ Group By    :   DDI.ReferenceSDDocument,
 Common Use Cases :   - Aggregate actual delivered quantity per originating sales document/item for goods-issue reporting
 
 Related CDS      :   I_SalesDocument, I_SalesOrder
+CDSGuide         :   CDS Rules 4.8, 7.1; 07-Query-and-Reporting/Query.md
 
 Notes            :   - Complete aggregation pattern: the projection contains only grouping keys
                      and aggregates, so the GROUP BY matches it exactly. Adding delivery-item
