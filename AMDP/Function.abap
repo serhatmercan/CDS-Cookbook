@@ -6,6 +6,7 @@
 // CDS        : ZSM_TF_*  (CDS table function definitions)
 // Module     : cross-application
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rule 1.4; 06-Built-In-Functions/Function.md
 // ----------------------------------------------------------------------------
 // Description
 //   The CDS "define table function" contracts (parameters + result structure)
