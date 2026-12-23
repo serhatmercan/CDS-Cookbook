@@ -35,8 +35,9 @@ cite rules by number.
 - `Standard/` notes use the key-column format of `Standard/Template.abap`;
   `Type`/`Context` default to `Standard/README.md`.
 - Optional `CDSGuide` line after `Activation` (in `Standard/` notes after
-  `Related CDS`): the CDS rule(s) and one CDSGuide chapter, when the recipe
-  avoids a trap the guide explains or is a worked case of a rule.
+  `Related CDS`, or where it would stand): the CDS rule(s) and one CDSGuide
+  chapter, when the recipe avoids a trap the guide explains or is a worked
+  case of a rule.
 - Several objects in one file: separate with a `---` line, say "anthology"
   or "paired recipe" in `Type`, repeat annotations per block.
 - New patterns get a row in the root README "Pattern Categories" table;
