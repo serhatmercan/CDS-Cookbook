@@ -8,10 +8,20 @@
 // Module      : SD
 // Business Object : Vehicle
 // Activation  : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide    : CDS Rules 4.1, 4.9; 03-Data-Modeling/Join.md
 // ----------------------------------------------------------------------------
 // Description
 //   Reusable pattern for a root view combining a header table with text,
 //   custom, and document tables via LEFT OUTER JOIN.
+//
+// Join or association
+//   Both joins are to-one for a vehicle: the text join binds the language
+//   to $session.system_language, and ZSM_I_MaxValidity has one row per
+//   plate. So no vehicle row repeats. The joins are paid on every read,
+//   though. Keep them when every consumer reads the text and the dates.
+//   When only some consumers do, expose associations instead (CDS Rule
+//   4.1) and read the text through a language-filtered path (CDS Rule
+//   4.9); CDSGuide 03-Data-Modeling/Association.md shows the form.
 //
 // Common Use Cases
 //   - Enriching a key entity (vehicle) with description text and custom
