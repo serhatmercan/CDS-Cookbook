@@ -64,3 +64,4 @@ Associations Used:   _BusinessPartnerAddress, _EmailAddress, _PhoneNumber, _Cust
 Common Use Cases :   Flatten Business Partner + Customer + address/contact + tax number into a single row for customer master reporting
 Notes            :   select distinct with 1:n address/email/phone/tax associations can still yield duplicate rows if a BP has more than one address, email, phone, or TR2 tax number
 Related CDS      :   I_Customer, I_CustomerCompany, I_CustomerSalesArea
+CDSGuide         :   CDS Rules 4.5, 7.4; 03-Data-Modeling/Path-Expression.md

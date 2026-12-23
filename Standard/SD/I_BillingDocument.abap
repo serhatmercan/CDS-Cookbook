@@ -143,6 +143,7 @@ Group By    :
 Common Use Cases :   - Billing document / revenue reporting with header and item detail combined
 
 Related CDS      :   I_BillingDocumentItemBasic, I_BillingDocumentItemPrcgElmnt, I_SalesDocument, I_DeliveryDocument
+CDSGuide         :   CDS Rule 4.5; 03-Data-Modeling/Path-Expression.md
 
 Notes            :   - Where keeps AccountingTransferStatus 'C' (SAP domain
                      value: posted only); organisational scope is left to you.

@@ -82,6 +82,7 @@ Group By    :
 Common Use Cases :   - Open sales quotation reporting, excluding quotations already referenced by a subsequent document
 
 Related CDS      :   I_SalesOrder, I_SalesDocumentScheduleLine, I_BillingDocument
+CDSGuide         :   CDS Rules 4.5, 5.4; 03-Data-Modeling/Path-Expression.md
 
 Notes            :   - _SalesQuoteFilter anti-join (is null) is what excludes already-referenced quotation items
                      - A sold-to party is a customer: it is resolved through I_Customer, not
