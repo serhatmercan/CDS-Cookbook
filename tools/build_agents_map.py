@@ -82,6 +82,8 @@ LABELS = (
     "was not activated. A recipe that was not activated needs the named objects or fields first.\n"
     "- `ZZ_*` fields are placeholders for append fields on SAP tables; the target system needs "
     "its own appends.\n"
+    "- `CDSGuide`: names the CDS rule and the CDSGuide chapter that explain the trap the recipe "
+    "avoids. Read them before you change the recipe.\n"
     "- No DCL roles ship with the recipes. `#CHECK` restricts nothing until a DCL role exists.\n"
 )
 
