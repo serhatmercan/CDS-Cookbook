@@ -7,6 +7,7 @@
 // Module     : BASIS
 // Business Object : SAP User
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rules 8.1, 8.2; 09-Security/AccessControl.md
 // ----------------------------------------------------------------------------
 // Description
 //   Combines user master (USR02), logon/address link (USR21), person address

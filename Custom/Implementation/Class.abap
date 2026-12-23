@@ -8,6 +8,7 @@
 " Business Object : Purchase Order
 " Activation : not activated (table types zsm_tt_purchase_order /
 "              zsm_tt_po_goods_mvmt are not part of this recipe)
+" CDSGuide   : 10-Examples/Class.md
 " ----------------------------------------------------------------------------
 " Description
 "   Implements IF_RAP_QUERY_PROVIDER~SELECT for custom entities that have no

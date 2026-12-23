@@ -7,6 +7,7 @@
 // Module     : SD (with standard IS-OIL objects: vehicle, driver, nomination, license)
 // Business Object : Sales Order (header + item, flattened)
 // Activation : not activated (needs ZZ_* appends on SAP tables)
+// CDSGuide   : CDS Rules 3.5, 4.9; 03-Data-Modeling/Association.md
 // ----------------------------------------------------------------------------
 // Description
 //   Sales order header + item (VBAK/VBAP) flattened into one row, with:

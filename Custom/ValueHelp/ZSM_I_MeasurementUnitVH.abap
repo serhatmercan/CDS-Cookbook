@@ -7,6 +7,7 @@
 // Module     : MM (IS-OIL relevant selection)
 // Business Object : Unit of Measure
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
+// CDSGuide   : CDS Rule 3.3; 05-Filtering-and-Parameters/Session.md
 // ----------------------------------------------------------------------------
 // Description
 //   Value help for units of measure, restricted to units flagged for the

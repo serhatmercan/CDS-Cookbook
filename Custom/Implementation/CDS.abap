@@ -9,6 +9,7 @@
 // Activation : Standard ABAP (SAP_BASIS 758 SP03), 2026-12-10
 //              with stand-ins for objects not in this repository:
 //              ZSM_CE_PurOrdGoodsMovement, ZSM_I_PurOrdTypeVH
+// CDSGuide   : CDS Rule 1.3; 03-Data-Modeling/Association.md
 // ----------------------------------------------------------------------------
 // Description
 //   Custom entity (no database source) exposing purchase order header/item

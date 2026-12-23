@@ -7,6 +7,7 @@
 // Module     : SD (with standard IS-OIL license objects)
 // Business Object : Billing Document (header + item, flattened)
 // Activation : not activated (needs ZZ_* appends on SAP tables)
+// CDSGuide   : CDS Rule 4.1; 03-Data-Modeling/Join.md
 // ----------------------------------------------------------------------------
 // Description
 //   Billing document header + item (VBRK/VBRP) flattened into one row and
