@@ -153,6 +153,8 @@ Organised by **mechanism**, which is usually how you search:
 Every activatable recipe (44 files) carries `Type`, `Context`, `Lifecycle` and `Activation`
 lines in its header. `Standard/` notes take `Type`, `Context` and lifecycle from the folder
 README and have no `Activation` line.
+In 29 files (recipes and `Standard/` notes), a `CDSGuide` header line names the CDSGuide rule
+and chapter the file applies, such as `CDS Rule 4.5; 03-Data-Modeling/Path-Expression.md`.
 
 ## Find a Pattern
 
