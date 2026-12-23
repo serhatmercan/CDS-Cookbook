@@ -13,7 +13,7 @@
   ([Labels and markings](#labels-and-markings)).
 - **Tested:** 32 of 44 recipe headers record an activation in Standard ABAP
   ([Tested on](#tested-on)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (3.8 KB) maps topics to recipes and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (4.0 KB) maps topics to recipes and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for naming, headers, labels and the `Activation` line: [CLAUDE.md](CLAUDE.md).
