@@ -22,7 +22,6 @@ Fields      :   key SIItem.SupplierInvoice,
 
                 // Supplier Invoice -> Supplier
                 SIHeader._Supplier.SupplierName,
-                SIHeader._Supplier.TaxNumber2,
 
                 // Supplier Items
                 SIItem.InventoryValuationType,
