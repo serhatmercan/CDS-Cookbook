@@ -18,7 +18,8 @@
 "   - get_quantity_list    : STRING_AGG over ACDOCA, quantity + unit text per
 "                            accounting document
 "   - get_change_date      : RANK() window function - latest change document
-"                            entry per table key (CDHDR/CDPOS)
+"                            entries per table key (CDHDR/CDPOS); ties are
+"                            all kept
 "   - get_material         : APPLY_FILTER with an explicit trust boundary
 "   - get_nomi_match       : set-based nomination / pegging join with
 "                            ROW_NUMBER de-duplication (OIJNOMI/OIJPEG)
@@ -79,6 +80,9 @@ CLASS zcl_zsm_amdp DEFINITION
     CLASS-METHODS get_quantity_list    FOR TABLE FUNCTION zsm_tf_quantitylist.
 
     " RANK() window function: newest change document entry per table key.
+    " RANK keeps ties: entries with the same date and time all get rank 1,
+    " so one key can return several rows. Use ROW_NUMBER( ) instead when
+    " exactly one row per key is needed.
     " Object class, table and field name are parameters - the recipe is not
     " bound to one business object.
     CLASS-METHODS get_change_date      FOR TABLE FUNCTION zsm_tf_changedate.
@@ -121,8 +125,10 @@ CLASS zcl_zsm_amdp DEFINITION
 
     " WORKDAYS_BETWEEN over price validity dates.
     " The factory calendar is a parameter, not a literal.
-    " "+ 1" makes the interval inclusive of the end date - drop it if your
-    " business definition is exclusive.
+    " "+ 1" counts the end date as one more working day. That is right only
+    " when the end date is a working day of the calendar; for an end date on
+    " a non-working day it counts one day too many. Verify how
+    " WORKDAYS_BETWEEN counts the end date in your system.
     " Dependency: ZSM_I_RiskDocs exposes the price validity dates per
     " condition document item, with a Client element.
     CLASS-METHODS get_risk_docs        FOR TABLE FUNCTION zsm_tf_riskdocs.
@@ -153,7 +159,8 @@ CLASS zcl_zsm_amdp DEFINITION
 
     " Thin wrapper exposing the WORKDAYS_BETWEEN built-in as a table function,
     " so plain CDS views can consume it. SELECT ... FROM dummy returns exactly
-    " one row.
+    " one row. The "+ 1" has the same limit as in get_risk_docs: it is right
+    " only when p_date_to is a working day.
     CLASS-METHODS workdays_between     FOR TABLE FUNCTION zsm_tf_workdaysbetween.
 ENDCLASS.
 
