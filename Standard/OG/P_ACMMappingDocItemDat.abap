@@ -10,13 +10,13 @@ Where       :
 
 Group By    :
 
-Module           :   MM / OG (Oil & Gas - CPE Condition Processing Engine)
+Module           :   MM / OG (CPE: Commodity Pricing Engine)
 Business Object  :   Pricing Document Item GUID Mapping
 Associations Used:   _ACMMDID -> P_ACMMappingDocItemDat on PricingDocument, ConditionItem
 Common Use Cases :   - Resolve the internal GUID for a pricing document/condition item, for use as a
-                   join key to an external process (e.g. compliance/condition engine, per view name)
-Notes            :   - Business context of 'ACM' not confidently identified from this snippet alone;
-                   verify semantics before reuse elsewhere
+                   join key to the Commodity Pricing Engine (CPE)
+Notes            :   - ACM is Agricultural Contract Management; the view maps a pricing
+                   document item to its ACM document item GUID
 Type             :   reference snippet
 Context          :   SAP standard reference
 Lifecycle        :   VERSION-DEPENDENT. A P_ view: private VDM layer, not a
