@@ -61,7 +61,10 @@ Business Object  :   Business Partner (Customer/Supplier)
 Associations Used:   _BusinessPartnerAddress, _EmailAddress, _PhoneNumber, _Customer, _CustomerCompany, _CustomerSalesArea (standard BP associations)
                      _BPI -> I_BusinessPartner   on BusinessPartner = BusinessPartner
                      _BPTax -> A_BusinessPartnerTaxNumber   on BusinessPartner = BusinessPartner and BPTaxType = $parameters.p_bp_tax_type
-Common Use Cases :   Flatten Business Partner + Customer + address/contact + tax number into a single row for customer master reporting
-Notes            :   select distinct with 1:n address/email/phone/tax associations can still yield duplicate rows if a BP has more than one address, email, phone, or TR2 tax number
+Common Use Cases :   Flatten Business Partner + Customer + address + tax number into a single row for customer master reporting
+Notes            :   select distinct with 1:n address/email/phone/tax associations can still yield duplicate rows if a BP has more than one address, email, phone, or tax number
+                     Privacy: address and tax number are personal data when the business partner is a natural
+                     person; they stay because customer master reporting needs them. Project them only for
+                     consumers that need them.
 Related CDS      :   I_Customer, I_CustomerCompany, I_CustomerSalesArea
 CDSGuide         :   CDS Rules 4.5, 7.4; 03-Data-Modeling/Path-Expression.md
