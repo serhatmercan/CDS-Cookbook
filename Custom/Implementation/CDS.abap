@@ -19,6 +19,17 @@
 //   Use this when the result set cannot be expressed in SQL/CDS - function
 //   module calls, external reads, or procedural enrichment.
 //
+// VERIFY BEFORE REUSE
+//   The paired class Custom/Implementation/Class.abap does not fit this
+//   entity yet; the code is not fixed in this revision.
+//   - Element names: the class filters, sorts and fills rows by EKKO/EKPO
+//     field names (EBELN, BSART, ...), not by the elements declared here
+//     (CompanyCode, PurchaseOrderType, PurchaseOrder, ...).
+//   - Price unit: its converted amounts ignore the price unit (peinh).
+//   - Currency path: its reporting-currency conversion never runs, because
+//     no currency is passed.
+//   Class.abap describes each point in its own VERIFY BEFORE REUSE section.
+//
 // Patterns demonstrated
 //   - define root custom entity + @ObjectModel.query.implementedBy
 //   - element list typed directly from DDIC data elements
