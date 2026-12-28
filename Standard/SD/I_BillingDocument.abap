@@ -33,7 +33,6 @@ Fields      :   key BDI.BillingDocument                                         
                     BDI.BillingDocumentItemText                                                                                  as Arktx,
                     BDI.BusinessArea                                                                                             as Gsber,
 
-                    @Semantics.quantity.unitOfMeasure: 'GEWEI'
                     // One weight unit element serves both weight fields - do not project
                     // the same source element twice under two names.
                     BDI.ItemWeightUnit                                                                                           as Gewei,
