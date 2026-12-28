@@ -32,5 +32,7 @@ Group By    :
 Module          :   FI (Universal Journal / General Ledger)
 Business Object :   G/L Account Line Item
 Common Use Cases:   G/L line item reporting enriched with account description text (I_GLAccountText) in logon language
-Notes           :   Where clause restricts to SourceLedger = Ledger, i.e. leading ledger lines only
+Notes           :   Where clause keeps SourceLedger = Ledger: it excludes the lines that an
+                    extension ledger adds on top of its base ledger. It does not select the
+                    leading ledger; filter on Ledger for that.
 Related CDS     :   I_GLAccountText, I_JournalEntryItem, I_OperationalAcctgDocItem
