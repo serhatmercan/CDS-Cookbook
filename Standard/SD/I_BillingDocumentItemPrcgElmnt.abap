@@ -48,7 +48,6 @@ Fields      :   key Pricing.BillingDocument,
                 // Pricing -> Item -> Bill To Party
                 Pricing._Item._BillToParty.Customer,
                 Pricing._Item._BillToParty.CustomerName,
-                Pricing._Item._BillToParty.TaxNumber2,
 
                 // Pricing -> Item -> Product
                 Pricing._Item._Product.ExternalProductGroup,
