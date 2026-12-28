@@ -79,6 +79,9 @@ define table function ZSM_TF_QuantityList
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -108,6 +111,9 @@ define table function ZSM_TF_ChangeDate
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -139,6 +145,9 @@ define table function ZSM_TF_Material
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -168,6 +177,9 @@ define table function ZSM_TF_NomiMatch
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -195,6 +207,9 @@ define table function ZSM_TF_NomiRows
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -225,6 +240,9 @@ define table function ZSM_TF_RiskDocs
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -252,6 +270,9 @@ define table function ZSM_TF_TechnicalObject
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -285,6 +306,9 @@ define table function ZSM_TF_WorkingDays
 // ----------------------------------------------------------------------------
 ---
 
+// Access control: none here. A table function is read through a consuming
+// view, which must carry the access control; this recipe ships no DCL role.
+// Write one for that view before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
