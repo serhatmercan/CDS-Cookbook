@@ -21,6 +21,21 @@
 "     ZSM_CE_PurOrdGoodsMovement -> _get_goods_movement
 "       material document lookup joined to movement type texts
 "
+" VERIFY BEFORE REUSE
+"   This class and Custom/Implementation/CDS.abap do not fit together yet.
+"   The code is not fixed in this revision; adapt it before you reuse it.
+"   - Element names: the filter and sort branches test EBELN, BSART, AEDAT
+"     and other table field names, and the rows carry EKKO/EKPO field
+"     names. The entity ZSM_CE_PurchaseOrder has the elements CompanyCode,
+"     PurchaseOrderType, PurchaseOrder, PurchaseOrderItem,
+"     PurchaseOrderTypeName and FirstDate. No filter or sort element
+"     matches, and the rows do not map onto the entity.
+"   - Price unit: netwr_loc and enetwr_loc multiply a quantity by
+"     netpr_loc without dividing by peinh, unlike enetwr above them. For a
+"     price unit other than 1 the converted amounts are wrong.
+"   - Currency path: SELECT calls _get_data without iv_local_currency, so
+"     the reporting-currency conversion never runs.
+"
 " Patterns demonstrated
 "   - IF_RAP_QUERY_PROVIDER~SELECT with entity dispatch
 "   - request handling: get_filter( )->get_as_ranges( ), get_sort_elements( ),
