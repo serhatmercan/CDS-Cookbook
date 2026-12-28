@@ -249,8 +249,10 @@ with `zsm` as the placeholder for your namespace: `ZSM_I_` views, `ZSM_CE_` cust
 - **Dynamic SQL and dynamic filters need a trusted boundary.** The `APPLY_FILTER` recipe in
   `AMDP/Class.abap` documents this explicitly: the condition must be *generated* from structured,
   validated ABAP selection input — never a raw condition string from a consumer.
-- **Do not project personal data just because the source has it.** Several examples deliberately
-  omit email, phone, tax and identity fields, and say so.
+- **Do not project personal data just because the source has it.** The examples omit email,
+  phone and identity fields. Tax numbers and partner addresses appear only in
+  `Standard/SD/I_BillingDocument.abap` and `Standard/MD/A_BusinessPartner.abap`, and both notes
+  say why they keep them.
 
 ## Contributing
 
