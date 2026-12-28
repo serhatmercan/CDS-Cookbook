@@ -42,10 +42,11 @@
 //   AMDP/Class.abap
 // ============================================================================
 
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-// Access control note: table functions are usually consumed by a view that
-// carries the access control. #NOT_REQUIRED means no check is applied here;
-// it is not a protection statement.
 
 @ClientHandling.type: #CLIENT_DEPENDENT
 
@@ -79,9 +80,10 @@ define table function ZSM_TF_QuantityList
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -111,9 +113,10 @@ define table function ZSM_TF_ChangeDate
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -145,9 +148,10 @@ define table function ZSM_TF_Material
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -177,9 +181,10 @@ define table function ZSM_TF_NomiMatch
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -207,9 +212,10 @@ define table function ZSM_TF_NomiRows
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -240,9 +246,10 @@ define table function ZSM_TF_RiskDocs
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -270,9 +277,10 @@ define table function ZSM_TF_TechnicalObject
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -306,9 +314,10 @@ define table function ZSM_TF_WorkingDays
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here. A table function is read through a consuming
-// view, which must carry the access control; this recipe ships no DCL role.
-// Write one for that view before productive use.
+// Access control: none here, and this recipe ships no DCL role. Before
+// productive use, write a role for this table function and switch to
+// #CHECK. A view that reads it needs its own role as well: CDS access
+// control acts only on the entity that ABAP SQL reads directly.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
