@@ -26,9 +26,8 @@
 //
 // Patterns demonstrated
 //   - declaring new associations inside a classic view extension
-//   - filtered path expressions with a cardinality prefix - [1: ... ] - to
-//     read exactly one row from a to-many association without multiplying
-//     the result set
+//   - filtered path expressions with a cardinality prefix - [1: ... ] - on
+//     a to-many association, so that the path is declared to-one
 //   - resolving status texts in the session language instead of a fixed one
 //
 // Correctness notes
@@ -38,6 +37,10 @@
 //     [0..*] and the single value is selected with a filter. Declaring [1]
 //     here would either multiply rows or claim a uniqueness that does not
 //     exist.
+//   - The prefix "1:" declares that the filter leaves at most one row; it
+//     does not enforce it (CDS Rule 4.3). If a lot has both E0001 and E0002
+//     active, the first path returns two rows and the lot appears twice.
+//     Use status codes that exclude each other in the status profile.
 //
 // Adaptation note
 //   E0001/E0002 are user status codes inside a status profile, i.e. system
