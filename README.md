@@ -73,8 +73,10 @@ Util/       reusable building blocks: joins, aggregation, parameters, value help
 [**CDSGuide**](https://github.com/serhatmercan/CDSGuide) is the structured route: concepts in
 order, syntax explained, a learning and engineering reference you read front to back.
 **CDS Cookbook** is the lookup route: production-shaped patterns you search, copy and adapt when
-you already know what you are doing. Same subject, opposite reading mode — and the AMDP,
-virtual-element and query-provider material here has no counterpart in the guide.
+you already know what you are doing. Same subject, opposite reading mode. CDSGuide covers table
+functions with AMDP (`06-Built-In-Functions/Function.md`) and virtual elements with their exit
+class (`10-Examples/Class.md`); only the custom entity with its query provider has no
+counterpart there yet.
 
 Recipes follow CDSGuide's
 [CDS development rules](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md)
