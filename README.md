@@ -83,6 +83,18 @@ Recipes follow CDSGuide's
 and, for ABAP and AMDP code, ABAPGuide's
 [ABAP development rules](https://github.com/serhatmercan/ABAPGuide/blob/master/docs/ABAP-Development-Rules.md).
 
+**Where recipes do not follow the CDS rules yet.** Until an alignment pass, many recipes deviate
+from five CDSGuide rules. Do not take them as examples of these rules; follow CDSGuide when you
+write new code:
+
+- **Rule 5.2, typed literals:** view entities use untyped literals such as `'C'`, not
+  `abap.char'C'`.
+- **Rule 4.2, cardinality in words:** associations use the numeric form, such as `[0..1]`.
+- **Rule 9.4, names that cannot clash:** most extensions add elements without the `ZZ` prefix.
+- **Rule 2.4, parameter names:** parameters are written `p_snake_case`, not `P_` with CamelCase.
+- **Rule 2.3, association names:** some associations have no leading underscore, such as
+  `I0001`.
+
 ## For AI Assistants
 
 The entry file is [ai/AGENTS.md](ai/AGENTS.md). It has no rules of its own: it says where the
