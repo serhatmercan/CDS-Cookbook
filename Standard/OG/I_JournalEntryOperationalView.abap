@@ -36,7 +36,9 @@ Where       :   JEOV.AccountingDocumentType <> 'GM'  and
                 JEOV.FinancialAccountType    = 'K'
                 // Ledger scope intentionally not hard-coded here. Add your own, e.g.
                 //   and JEOV.Ledger = JEOV.SourceLedger
-                // to restrict to the leading-ledger lines of your installation.
+                // to exclude the lines that an extension ledger adds on top of
+                // its base ledger. That does not select the leading ledger;
+                // filter on JEOV.Ledger for that.
 
 Group By    :   
 
