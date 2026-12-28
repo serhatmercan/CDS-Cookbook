@@ -7,7 +7,7 @@ Business Object  :   Sales Document (Quotation - SDDocumentCategory 'B')
 Using       :   as select from I_SalesDocument                      as SD
                     inner join I_SalesDocumentItem                  as SDI on SDI.SalesDocument = SD.SalesDocument
 
-                association [0..1] to I_SalesDocumentItem           as _SalesQuoteFilter on _SalesQuoteFilter.ReferenceSDDocument       = $projection.SalesDocument
+                association [0..*] to I_SalesDocumentItem           as _SalesQuoteFilter on _SalesQuoteFilter.ReferenceSDDocument       = $projection.SalesDocument
                                                                                         and _SalesQuoteFilter.ReferenceSDDocumentItem   = $projection.SalesDocumentItem
 
                 association [0..*] to I_SalesDocumentItemPartner    as _SDIPartner       on _SDIPartner.SalesDocument                   = $projection.SalesDocument
@@ -85,6 +85,11 @@ Related CDS      :   I_SalesOrder, I_SalesDocumentScheduleLine, I_BillingDocumen
 CDSGuide         :   CDS Rules 4.5, 5.4; 03-Data-Modeling/Path-Expression.md
 
 Notes            :   - _SalesQuoteFilter anti-join (is null) is what excludes already-referenced quotation items
+                     - _SalesQuoteFilter is to-many: several follow-on items can reference one
+                     quotation item, so it is declared [0..*] (CDS Rule 4.3). A to-many path
+                     in the Where clause does not activate (CDSGuide
+                     03-Data-Modeling/Path-Expression.md): declare the path to-one with a
+                     filter where the anti-join reads it, and verify in your system.
                      - A sold-to party is a customer: it is resolved through I_Customer, not
                      I_Supplier. Aliasing SoldToParty as "Supplier" and joining a supplier
                      view returns nothing meaningful.
