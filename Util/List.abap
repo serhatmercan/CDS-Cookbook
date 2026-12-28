@@ -7,11 +7,18 @@
 " ----------------------------------------------------------------------------
 " Description
 "   Get Fullname by User Name. Resolves BNAME to the display name (NAME_TEXT)
-"   via V_USR_NAME, joined against a RAP entity set alias (@et_entityset) on
-"   its CRE_USER field.
+"   via V_USR_NAME, joined against an internal table (@et_entityset) on its
+"   CRE_USER field. et_entityset is the result table of a GET_ENTITYSET
+"   method in an OData service built with SEGW, not a RAP entity.
+"
+" VERSION-DEPENDENT: internal table as a data source
+"   An internal table in FROM or in a join of ABAP SQL depends on the ABAP
+"   release. Check the ABAP Keyword Documentation for your release before
+"   you reuse the snippet.
 "
 " Common Use Cases
-"   - Enriching a RAP entity result set with the created-by user's full name
+"   - Enriching the entity set of a SEGW service with the created-by user's
+"     full name
 " ============================================================================
 
 SELECT DISTINCT t1~bname,
