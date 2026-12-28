@@ -26,5 +26,8 @@ Group By    :   Cost.SourceLedger,
 Module           :   PM
 Business Object  :   Maintenance Order Actual Costs
 Common Use Cases :   - Maintenance order actual cost analysis, embedded analytics cost cube
-Notes            :   - Analytical cube view; aggregates actual cost line items by ledger/company code
+Notes            :   - Analytical cube view. The GROUP BY includes the accounting document
+                     and its line item, so each group is one line item: the sum does not
+                     aggregate by ledger or company code. Drop document and item from the
+                     keys and the GROUP BY to total per ledger and company code.
 Related CDS      :   I_MaintenanceOrderDEX, I_MaintOrderPlannedCostDataCube
