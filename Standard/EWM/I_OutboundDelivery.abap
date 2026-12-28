@@ -18,5 +18,8 @@ Group By    :
 Module          :   LE / SD
 Business Object :   Outbound Delivery
 Common Use Cases:   Link a reservation (goods issue) to its outbound delivery and source order for status tracking
-Notes           :   Where clause excludes cancelled goods movements (GoodsMovementStatus <> 'C') and items without an order reference
+Notes           :   Where clause keeps items whose goods movement is not completely
+                    processed (GoodsMovementStatus <> 'C'; 'C' is the SAP domain value
+                    "completely processed", not "cancelled") and drops items without an
+                    order reference
 Related CDS     :   I_ReservationDocumentItem, I_InboundDelivery
