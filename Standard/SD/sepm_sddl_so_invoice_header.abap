@@ -30,7 +30,7 @@ Where       :   SOInvoiceHeader.payment_status <> 'P'
 Group By    :   // flattening snippet - the aggregate that used to sit here contradicted the
                 // item-level key, so it was removed rather than the key
 
-Common Use Cases :   - Fiori/ABAP programming model tutorials and demo apps built on the SEPM flight/EPM sample data
+Common Use Cases :   - Fiori/ABAP programming model tutorials and demo apps built on the EPM sample data model (SEPM)
 
 Related CDS      :   sepm_sddl_address
 
