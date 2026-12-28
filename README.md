@@ -188,8 +188,9 @@ highlighting stays consistent. CDS DDL files use `//` comments; genuine ABAP fil
 
 ### Tested on
 
-Activation was tested in **Standard ABAP (SAP_BASIS 758 SP03)** on 2026-12-10. Each recipe
-header carries its own `Activation` line with the result.
+Activation was tested in **Standard ABAP (SAP_BASIS 758 SP03)** on 2026-12-10; `Util/Sum.abap`
+was activated again on 2026-12-23 after a change. Each recipe header carries its own `Activation`
+line with the result and its date.
 
 | Result | Recipes |
 |---|---|
