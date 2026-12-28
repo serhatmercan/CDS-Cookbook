@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "CDS-Cookbook",
-  "description": "A lookup library of user-authored SAP ABAP CDS and AMDP recipes, mainly for S/4HANA on-premise: view entities and classic define view, view extensions, virtual elements with SADL exits, value helps, custom entities with query providers, and table functions with SQLScript. Each recipe header records its lifecycle label and whether it was activated.",
+  "description": "A lookup library of user-authored SAP ABAP CDS and AMDP recipes, mainly for S/4HANA on-premise: view entities and classic define view, view extensions, virtual elements with SADL exits, value helps, custom entities with query providers, and table functions with SQLScript. Each recipe header records its lifecycle label, and each activatable recipe records whether it was activated.",
   "folders": [
     "Standard",
     "Custom",
@@ -16,9 +16,9 @@
   "rules": [
     "Names follow ABAPGuide Rule 2.6 with zsm as the placeholder for your namespace, upper case in CDS: ZSM_I_ views, ZSM_CE_ custom entities, ZSM_XV_ view extensions, ZSM_TF_ table functions, ZSM_SQ_ SQL views of a classic define view (at most 16 characters); ABAP-side names are lower case, such as zcl_zsm_ classes.",
     "Custom append fields on SAP tables are named ZZ_*; a recipe that needs such an append records that it is not activated.",
-    "Every recipe header has Type, Context and Lifecycle lines. Lifecycle uses exactly one of five labels: CURRENT / RECOMMENDED, CLASSIC BUT STILL RELEVANT, LEGACY / HISTORICAL REFERENCE, ABAP CLOUD / MODERN CONTEXT, VERSION-DEPENDENT.",
+    "Every recipe outside Standard/ has Type, Context and Lifecycle header lines; Standard/ notes take them from Standard/README.md unless a note carries its own. Lifecycle uses exactly one of five labels: CURRENT / RECOMMENDED, CLASSIC BUT STILL RELEVANT, LEGACY / HISTORICAL REFERENCE, ABAP CLOUD / MODERN CONTEXT, VERSION-DEPENDENT.",
     "A release-sensitive detail is flagged in a VERSION-DEPENDENT: <feature> header section; P_ and R_ artifacts always carry one.",
-    "The Activation header line states where the recipe was activated (Standard ABAP with the SAP_BASIS release and the date), names any stand-ins used for objects outside the repository, or gives the reason it was not activated.",
+    "Activatable recipes carry an Activation header line (Standard/ notes and the two snippets Custom/ValueHelp/ValueHelp-Consumption.abap and Util/List.abap do not). It states where the recipe was activated (Standard ABAP with the SAP_BASIS release and the date), names any stand-ins used for objects outside the repository, or gives the reason it was not activated.",
     "Organisational and Customizing values stay in place as literals, marked // configuration (-- configuration in SQLScript); a parameter is used only where the recipe already has one. SAP domain-value literals are named as such. Replace the marked values with your own.",
     "Classic define view and extend view recipes are kept on purpose for on-premise systems and labelled CLASSIC BUT STILL RELEVANT; do not rewrite them into view-entity syntax for style.",
     "No DCL roles ship with the recipes. #NOT_REQUIRED is not protection, and #CHECK restricts nothing until you write a DCL role.",
