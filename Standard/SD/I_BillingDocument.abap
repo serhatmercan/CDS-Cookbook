@@ -148,8 +148,9 @@ Notes            :   - Where keeps AccountingTransferStatus 'C' (SAP domain
                      value: posted only); organisational scope is left to you.
                      - The to-many _PricingElement path in the projection multiplies rows: one
                      row per condition record per item. Keep it only if that is intended.
-                     - Payer tax numbers (Stcd1/Stcd2) remain in this reference because the
-                     original reporting use case needed them; do not project tax numbers into
-                     views whose consumers do not require them.
+                     - Payer tax numbers (Stcd1/Stcd2) and address data remain in this reference
+                     because the original reporting use case needed them. They are personal
+                     data when the payer is a natural person; do not project them into views
+                     whose consumers do not require them.
 Type             :   reference snippet
 Context          :   SAP standard reference
