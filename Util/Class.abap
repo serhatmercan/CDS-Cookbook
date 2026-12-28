@@ -32,6 +32,9 @@
 //   (not in this repo)
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role. The view reads
+// sales order and delivery data.
+// Add a role and switch to #CHECK before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Order Detail'

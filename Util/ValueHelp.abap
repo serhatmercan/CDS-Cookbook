@@ -16,6 +16,9 @@
 //   - F4 value help for a vehicle field with fuzzy text search on the vehicle description
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role. The view reads
+// vehicle master data (OIGV/OIGVT).
+// Add a role and switch to #CHECK before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Vehicle No - Value Help'

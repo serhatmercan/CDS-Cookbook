@@ -23,6 +23,9 @@
 //     on the root alias (vbrp)
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role. The view reads
+// billing items and licence data.
+// Add a role and switch to #CHECK before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Minimum'

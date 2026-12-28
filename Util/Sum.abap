@@ -18,6 +18,9 @@
 //   - Summing net value and tax amount from billing item pricing conditions, with a sign flip for returns. MWST is the standard SAP tax condition type; the net-value condition types are parameters.
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role. The view reads
+// billing items and their pricing amounts.
+// Add a role and switch to #CHECK before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Invoice List'

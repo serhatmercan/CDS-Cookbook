@@ -28,6 +28,9 @@
 //     master data without excluding rows that lack a match
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role. The view reads
+// vehicle master data and validity dates.
+// Add a role and switch to #CHECK before productive use.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Vehicle Information'
