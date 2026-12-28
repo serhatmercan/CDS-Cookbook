@@ -12,13 +12,14 @@ Fields      :   key BOMItem.BillOfMaterialCategory,
 
                     BOMItem._Product
 
-Where       :   BOMItem.BillOfMaterialCategory = 'E'   // standard BOM category
+Where       :   BOMItem.BillOfMaterialCategory = 'E'   // SAP domain value: equipment BOM
 
 Group By    :   
 
 Module           :   PP
 Business Object  :   Bill of Material Item
 Associations Used:   _Product
-Common Use Cases :   - BOM component / material list reporting
-Notes            :   - Filtered to BillOfMaterialCategory 'E' (Engineering/Material BOM) only
+Common Use Cases :   - Component list of equipment BOMs
+Notes            :   - Filtered to BillOfMaterialCategory 'E', the equipment BOM; the material
+                     BOM is 'M'
 Related CDS      :   I_BillOfMaterial, I_EquipmentBOMLink
