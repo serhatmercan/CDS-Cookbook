@@ -3,10 +3,10 @@ Description : Purchase Order        & Purchase Order Item       & Purchase Order
 
 Using       : as select from I_PurchaseOrderAPI01           as POHeader
                   inner join I_PurchaseOrderItemAPI01       as POItem           on POItem.PurchaseOrder             = POHeader.PurchaseOrder
-                  left outer join I_PurchaseOrderHistoryAPI01 as POHistory   on POHistory.PurchaseOrder          = POHeader.PurchaseOrder        // optional - now LEFT OUTER
-                  left outer join I_SuplrInvcItemPurOrdRefAPI01 as POReference on POReference.PurchaseOrder        = POItem.PurchaseOrder          // optional - now LEFT OUTER
+                  left outer join I_PurchaseOrderHistoryAPI01 as POHistory   on POHistory.PurchaseOrder          = POHeader.PurchaseOrder        // optional; order only, see Notes
+                  left outer join I_SuplrInvcItemPurOrdRefAPI01 as POReference on POReference.PurchaseOrder        = POItem.PurchaseOrder          // optional
                                                                                and POReference.PurchaseOrderItem    = POItem.PurchaseOrderItem
-                  left outer join I_SupplierInvoiceAPI01      as SupplierInvoice on SupplierInvoice.SupplierInvoice  = POReference.SupplierInvoice   // optional - now LEFT OUTER
+                  left outer join I_SupplierInvoiceAPI01      as SupplierInvoice on SupplierInvoice.SupplierInvoice  = POReference.SupplierInvoice   // optional
                                                                                and SupplierInvoice.FiscalYear       = POReference.FiscalYear                                                                                     
               
               association [0..1] to I_MaterialText          as _MaterialText    on _MaterialText.Material   = $projection.Material
@@ -159,8 +159,11 @@ Module           :   MM
 Business Object  :   Purchase Order / Purchase Order History / Supplier Invoice
 Common Use Cases :   - Three-way match style reporting: PO item, GR/IR history and referencing supplier invoice
                       - API-released (I_...API01) views, suitable for external/OData consumption
-Notes            :   - Several joins marked "Optional" in the comments are still coded as inner join, which
-                        will eliminate PO items without history/invoice reference - verify intent before reuse
-                      - Where clause mixes and/or without full parentheses; standard AND-before-OR precedence
-                        applies (evaluates as (...) and (...) and (...) or ((...) and (...))) - verify intent before reuse
+Notes            :   - Trap: the history join matches on PurchaseOrder only, not on the item.
+                        Every history row of an order joins to every item of that order, so
+                        rows multiply. Add PurchaseOrderItem to the ON condition.
+                      - Trap: the Where condition on POHistory.PurchasingHistoryDocumentType
+                        removes the items for which the left outer join found no history (the
+                        field is null), so the join works like an inner join. Put the condition
+                        into the ON clause to keep items without history.
 Related CDS      :   I_PurchaseOrderItemAPI01, I_PurchaseOrderHistoryAPI01, I_SuplrInvcItemPurOrdRefAPI01, I_SupplierInvoiceAPI01
