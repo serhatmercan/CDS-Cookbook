@@ -1,8 +1,9 @@
 // ============================================================================
 // Type        : complete CDS (view entity)
 // Context     : reusable pattern
-// Lifecycle   : CURRENT / RECOMMENDED. A view entity, the default for new
-//               CDS views.
+// Lifecycle   : CLASSIC BUT STILL RELEVANT. Virtual elements in the older
+//               SADL style, in a view entity that is not a projection view.
+//               New work declares them with virtual in a projection view.
 // View        : ZSM_I_SalesOrderItemTotals  (root view entity with ABAP-class-calculated virtual elements)
 // Module      : SD
 // Business Object : Sales Order
