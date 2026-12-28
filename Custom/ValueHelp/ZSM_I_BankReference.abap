@@ -25,6 +25,8 @@
 //   - F4 value help for a custom "Bank Reference" field typed on the BKREF domain
 // ============================================================================
 
+// Access control: none. The view reads only currency codes and their texts
+// (TCURC/TCURT), Customizing that every user may see.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Bank Reference Value Help'

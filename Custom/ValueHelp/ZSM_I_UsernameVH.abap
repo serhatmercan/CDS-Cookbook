@@ -35,6 +35,9 @@
 //   - F4 value help for a "created by" / "responsible user" field
 // ============================================================================
 
+// Access control: none, and this recipe ships no DCL role; see PRIVACY /
+// SECURITY BOUNDARY above. Add a role and switch to #CHECK before
+// productive use if not every user may browse the user list.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'User Name Value Help'

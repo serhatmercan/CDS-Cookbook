@@ -19,6 +19,8 @@
 //   - F4 value help for user status fields, scoped to one status profile
 // ============================================================================
 
+// Access control: none. The view reads only user status texts of a status
+// profile, Customizing that every user may see.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'User Status Value Help'

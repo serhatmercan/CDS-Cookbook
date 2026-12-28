@@ -18,6 +18,8 @@
 //   - F4 value help for a Special Stock Indicator (SOBKZ) field
 // ============================================================================
 
+// Access control: none. The view reads only special stock indicators and
+// their texts (T148/T148T), Customizing that every user may see.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @EndUserText.label: 'Special Stock Indicator Value Help'
