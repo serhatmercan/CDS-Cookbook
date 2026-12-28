@@ -12,12 +12,19 @@
 // CDSGuide   : CDS Rule 4.5; 03-Data-Modeling/Path-Expression.md
 // ----------------------------------------------------------------------------
 // Description
-//   Restricts/enriches the flat Technical Object value help by resolving the
-//   current user's authorized plant (via ZSM_I_UserTechObjAssgmt) and exposing a superior
-//   technical object as a searchable char40 field with its own value help.
+//   Enriches the flat Technical Object value help: it adds the plant that
+//   ZSM_I_UserTechObjAssgmt assigns to the current user as a hidden field,
+//   and exposes a superior technical object as a searchable char40 field
+//   with its own value help.
+//
+// SECURITY BOUNDARY
+//   This extension restricts nothing. The hidden plant field is only a
+//   value that a consumer could filter on; no row is removed. An
+//   assignment view such as ZSM_I_UserTechObjAssgmt is not authorization:
+//   restrict access with a DCL role on an authorization object.
 //
 // Fields Added
-//   werks (hidden)             - I0001.werks, plant of current user, used for filtering
+//   werks (hidden)             - I0001.werks, plant assigned to the user
 //   SuperiorTechnicalObject2   - cast(I0002.TechnicalObject as char40), searchable, own F4 help
 //   I0002                      - included association (all fields of ZSM_I_SuperiorTechObject)
 //
@@ -27,8 +34,8 @@
 //   I0002 -> ZSM_I_SuperiorTechObject   on TechnicalObject = SuperiorTechnicalObject
 //
 // Common Use Cases
-//   - F4 value help for Technical Object fields, scoped to the user's plant
-//     via custom ZSM_I_UserTechObjAssgmt authorization/assignment view
+//   - F4 value help for Technical Object fields that shows the plant a
+//     custom assignment view gives the user, next to the superior object
 // ============================================================================
 
 @AbapCatalog.sqlViewAppendName: 'ZSM_SQ_TOF_VH'
