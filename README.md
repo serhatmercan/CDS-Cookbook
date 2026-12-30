@@ -298,7 +298,7 @@ Small, focused, reversible changes; [CLAUDE.md](CLAUDE.md) holds the full conven
 | **CDS-Cookbook** (this repository) | CDS and AMDP pattern library |
 | [GWGuide](https://github.com/serhatmercan/GWGuide) | SAP Gateway: SEGW and OData V2 |
 | [UIGuide](https://github.com/serhatmercan/UIGuide) | SAPUI5 and Fiori control and pattern reference |
-| [JSGuide](https://github.com/serhatmercan/JSGuide) | Plain JavaScript and browser APIs |
+| [JSGuide](https://github.com/serhatmercan/JSGuide) | JavaScript up to senior level: language, browser, Node.js, security, performance, testing |
 | [PYGuide](https://github.com/serhatmercan/PYGuide) | Python reference with verified outputs |
 
 ## Author
@@ -317,3 +317,7 @@ Released under the [MIT License](LICENSE).
 grants no rights over SAP-owned names, APIs, artifacts, data models or other intellectual property
 referenced by the examples — those remain SAP's, and being visible in an SAP system does not make
 them redistributable.
+
+**Trademarks:** SAP, ABAP and other SAP products and services mentioned here are trademarks or
+registered trademarks of SAP SE or its affiliates in Germany and other countries. This is an
+independent project, not affiliated with or endorsed by SAP.
