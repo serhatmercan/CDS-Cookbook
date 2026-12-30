@@ -277,10 +277,9 @@ define table function ZSM_TF_TechnicalObject
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here, and this recipe ships no DCL role. Before
-// productive use, write a role for this table function and switch to
-// #CHECK. A view that reads it needs its own role as well: CDS access
-// control acts only on the entity that ABAP SQL reads directly.
+// Access control: none needed. The function returns only calendar data
+// (dates and working-day counts of a factory calendar) from
+// I_CalendarDate, no business or personal data, so #NOT_REQUIRED is right.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
@@ -314,10 +313,10 @@ define table function ZSM_TF_WorkingDays
 // ----------------------------------------------------------------------------
 ---
 
-// Access control: none here, and this recipe ships no DCL role. Before
-// productive use, write a role for this table function and switch to
-// #CHECK. A view that reads it needs its own role as well: CDS access
-// control acts only on the entity that ABAP SQL reads directly.
+// Access control: none needed. The function returns only the number of
+// working days between two dates of a factory calendar (Customizing, read
+// by WORKDAYS_BETWEEN), no business or personal data, so #NOT_REQUIRED is
+// right.
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 
 @ClientHandling.type: #CLIENT_DEPENDENT
